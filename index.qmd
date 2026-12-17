@@ -1,0 +1,41 @@
+---
+title: "Processing Research Data Using R"
+---
+
+## About the Course
+
+The ability to use computer software or scripting languages for data analysis is now an essential part of the skill set of scientific and academic staff. In this course, you will learn how to process your research data using the open-source R language in the RStudio environment.
+
+## Course Objectives
+
+The aim of the course is to equip participants with practical skills for working efficiently with data in R and RStudio, so that they can independently process, analyse, and present their research findings. They will learn how to organise projects systematically and prepare and transform data into a form suitable for visualisation and analysis. The course also develops the ability to critically select and use statistical and visualisation methods, interpret their outputs, and take into account the limitations of individual approaches. Graduates of the course will therefore be able to apply R in their own research practice, improve the quality of their analyses, and increase their transparency and credibility.
+
+## Course Content
+
+The course is designed as a series of eleven lectures whose content builds progressively. The content is divided into three sections:
+
+-   **introduction to R and data preparation for subsequent analysis**
+-   **data visualisation,**
+-   **statistical analysis**.
+
+An overview of the content of individual lectures can be found in the course [syllabus](https://luc-hoskova.github.io/introR_CUNI/sylabus.html).
+
+## Requirements for Successfully Completing the Course and Obtaining the Microcredential
+
+To obtain the microcredential, participants must meet the following requirements:
+
+1.  at least 80% attendance
+2.  submission of ongoing homework assignments
+3.  completion of a final project
+
+In the event of illness or another unexpected situation resulting in a prolonged absence, an individual arrangement will be made to compensate for the missed teaching.
+
+## Location and Class Times
+
+Classes will take place **every other Tuesday** during the autumn semester (**mid-September to early February**). The dates of individual classes are listed in the [syllabus](https://luc-hoskova.github.io/introR_CUNI/sylabus.html).
+
+Classes run from **12:00 to 12:00** (including breaks).
+
+Teaching is **in person only** and takes place at the **Charles University Central Library**.
+
+The classroom has spare laptops available for exceptional loan during a class, if needed.

@@ -1,0 +1,82 @@
+---
+title: "Mapy, 3D a interaktivní grafy"
+subtitle: "Zpracovávání výzkumných dat pomocí jazyka R"
+title-slide-attributes:
+  data-background-color: rgb(233, 84, 32)
+format:
+  revealjs:
+    self-contained: true
+    theme: default
+    scrollable: true
+engine: knitr
+filters:
+  - line-highlight
+execute:
+  echo: true
+  warning: false
+  cache: true
+---
+
+## Program
+
+::: incremental
+- opakování z minulé hodiny
+:::
+
+------------------------------------------------------------------------
+
+## Kontrola domácí práce
+
+------------------------------------------------------------------------
+
+## Co je potřeba mít stažené
+
+balíčky rnaturalearth, rnaturalearthdata, sf, ggmap
+
+install.packages(
+  "rnaturalearth",
+  type = "binary" #binary znamena predkompilovany balicek a R ho nemusi chroustat
+)
+
+------------------------------------------------------------------------
+
+Co jsou to geografcká data
+
+jakou mohou mít podobu: body, čáry, plochy
+
+------------------------------------------------------------------------
+
+## Mapy
+
+Je potřebs mít dvě věci:
+
+1 nějaké baseline mapy na které se to bude mapovat
+
+balíčky co v sobě mají mapy
+
+jak to dělat pomocí leafletu
+
+do tipy na doma stadia mapy
+
+2 data co se mají na mapy zobrazit
+
+------------------------------------------------------------------------
+
+### geom_sf nebo geom_polygon
+
+------------------------------------------------------------------------
+
+## 3D
+
+```{r}
+x <- c(3,5,7,9,8,2,1,1,1,4)
+y <- c(5,4,1,1,0,6,9,5,7,2)
+z <- c(2,1,2,0,2,1,0,4,2,4)
+
+library(rgl)
+plot3d(x,y,z, type = "s", r = 0.2, col = "lightgray")
+```
+
+------------------------------------------------------------------------
+
+## Tipy navíc pro samostudium

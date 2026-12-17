@@ -1,0 +1,1270 @@
+---
+title: "Indexace"
+subtitle: "Zpracovávání výzkumných dat pomocí jazyka R"
+title-slide-attributes:
+  data-background-color: rgb(233, 84, 32)
+format:
+  revealjs:
+    self-contained: true
+    theme: default
+    scrollable: true
+engine: knitr
+filters:
+  - webr
+webr:
+  packages:
+    - "dplyr"
+execute:
+  echo: true
+  warning: false
+  cache: true
+---
+
+## Program
+
+::: incremental
+- opakování z minulé hodiny
+- pár organizačních informací
+- kontrola domácího úkolu
+- indexace pomocí `[ ]`
+- indexace pomocí `$`
+- indexace pomocí balíčku `dplyr`
+:::
+
+------------------------------------------------------------------------
+
+## Novinky
+
+1.  U každé hodiny budou nyní **cvičení na doma navíc**. Bude se jednat o směs již probrané látky a problémů na zapřemýšlení. Jsou nepovinné - budete k nim mít i řešení, ale klidně mi je můžete poslat pro kontrolu / zpětnou vazbu.
+
+2.  V horním menu stránek kurzu nyní naleznete odkaz na **rezervační stránku konzultací**. Pokud něco budete potřebovat probrat, ať již obsah kurzu či pomoc s R, můžete mi bud´ napsat a nebo si zde přímo rezervovat termín. Součástí jsou i všeobecné R konzultace, pokud víte, že by je vaši kolegové využili, klidně odkaz předejte.
+
+------------------------------------------------------------------------
+
+## Kontrola domácí práce
+
+### Úloha 1
+
+Vytvořte vektor, který v sobě bude mít větu "Tea is better than coffee". Pokuste se přijít na to, jakým způsobem byste mohli z tohoto vektoru vytvořit druhý vektor, co bude obsahovat hodnoty "Tea" "is" "better" "than" "coffee".
+
+::: incremental
+1.  Vytvoříme vektor o jedné hodnotě `"Tea is better than coffee"`.
+
+    ```{r}
+    coldHardTruth <- c("Tea is better than coffee"); coldHardTruth
+    length(coldHardTruth) #delka 1
+    ```
+
+2.  Rozdělíme ho tak, že každé slovo bude vlastní hodnota.
+
+    ```{r}
+    rozdeleneHodnoty <- strsplit(coldHardTruth, " "); rozdeleneHodnoty
+    ```
+
+3.  Zkontrolujeme, zda je výsledek vektor.
+
+    ```{r}
+    str(rozdeleneHodnoty)
+    ```
+
+4.  Jedná se o list; je potřeba ho změnit na vektor.
+
+    ```{r}
+    rozdeleneHodnoty <- unlist(rozdeleneHodnoty)
+    ```
+
+5.  Zontrolujeme, zda se jedná o vektor s počtem hodnot \> 1.
+
+    ```{r}
+    str(rozdeleneHodnoty)
+    ```
+:::
+
+------------------------------------------------------------------------
+
+### Úloha 2
+
+Vytvořte list, který bude obsahovat informace o vašem oblíbeném filmu; jeho název, kdo jej režiséroval, kdy byl vydán, alespoň tři jména herců a hereček, kteří v něm hráli, na jaké ceny byl nominován a jaké společnosti se angažovaly jako jeho producenti.
+
+::: fragment
+Vytvoříme list podle zadání.
+
+```{r}
+film <- list(jmeno = "The Adventures of Priscilla, Queen of the Desert",
+             rezie = "Stephan Elliott",
+             rok = 1994,
+             obsazeni = c("Hugo Weaving", "Guy Pearce", "Terence Stamp"),
+             oceneni = c("Academy Awards", "BAFTA"),
+             producenti = "Michael Hamlyn and Al Clark"); film
+```
+:::
+
+------------------------------------------------------------------------
+
+### Úloha 3
+
+Kolik odlišných hodnot je v následujícím vektoru?
+
+```{r}
+c(3, 2, 7, 45, 2, 6, 11, 7,
+  90, 76, 4, 3, 46, 45, 7,
+  89, 6, 45, 1, 55, 12, 90,
+  2, 67, 2, 8, 7, 4, 34, 6)
+```
+
+::: incremental
+1.  Vytvořme si vektor obsahující hodnoty, které chceme analyzovat.
+
+    ```{r}
+    seznam <- c(3, 2, 7, 45, 2, 6, 11, 7,
+      90, 76, 4, 3, 46, 45, 7,
+      89, 6, 45, 1, 55, 12, 90,
+      2, 67, 2, 8, 7, 4, 34, 6); seznam
+    ```
+
+2.  Ke zjištění, kolik odlišných/unikátních hodnot je v daném vektoru, můžeme dojít několika cestami. Jako první si ukážeme využití faktorizace.
+
+    ```{r}
+    seznam2 <- as.factor(seznam) #prevedeme na faktory
+    str(seznam2) #jaka je nyni struktura?
+    levels(seznam2) #jake mame kategorie
+    length(levels(seznam2)) #...a kolik jich je?
+    nlevels(seznam2) #a co kdyz si to chceme napsat dedikovanou funkci?
+    ```
+
+3.  Můžeme k tomu ale použít i specifickou funkci `unique`[^1]`.`
+
+    ```{r}
+    unique(seznam) #vyber pouze unikatni hodnoty
+    length(unique(seznam)) #kolik jich je?
+    ```
+:::
+
+[^1]: Pro výběr přímo řádků/hodnot z data frame můžeme také použít funkci popsanou v [Unikátní hodnoty v data frame].
+
+------------------------------------------------------------------------
+
+### Úloha 4
+
+Pomocí jaké funkce bychom mohli spočítat všechny hodnoty v této matici dohromady? Kolik by to bylo?
+
+```{r}
+soucetHodnot <- matrix(25:56, nrow = 4); soucetHodnot
+
+sum(soucetHodnot)
+```
+
+------------------------------------------------------------------------
+
+## Indexace / výběr specifických dat
+
+**Výběr specifických dat je jedna ze základních funkcí R**; není pro to nutně třeba potřeba používat balíčky. Balíčky nám celý proces ovšem značně usnadní.
+
+### Vyhledávání pomocí \[ \] {#vyhledávání-pomocí}
+
+> `objekt ve kterém se vyhledává[pozice či charakteristiky vyhledávané hodnoty ve všech dimenzích]`
+
+- objekt o jedné dimenzi: `objekt[informace pro výběr hodnoty]`
+
+- objekt o dvou dimenzích: `objekt[řádek, sloupec]`
+
+- objekt o třech dimenzích: `objekt[řádek, sloupec, matice]`
+
+- ...
+
+------------------------------------------------------------------------
+
+#### Vektory
+
+Jak víme, vektory mají pouze jednu dimenzi. Proto k definování pozice hodnot(y) stačí pouze jeden údaj.
+
+```{r}
+vektor <- c(a = 558, b = 67846, c = 8797); vektor
+
+vektor[3] #treti pozice ve vektoru
+vektor["c"] #hodnota pojmenovaná jako c
+```
+
+Proč se u jména hodnoty používají uvozovky?
+
+::: fragment
+Bez použití uvozovek bychom R říkali, ať vektor indexuje pomocí informací uložených v objektu `c`. I to je ovšem možné; **objekty samotné v sobě mohou obsahovat informace v potřebném formátu**.
+
+```{r}
+cislo <- 2
+pismeno <- "a"
+vektor
+vektor[cislo]
+vektor[pismeno]
+```
+:::
+
+------------------------------------------------------------------------
+
+**Je možné vybírat i více hodnot najednou**. Jakým způsobem byste vybrali první a třetí hodnotu z objektu `vektor`?
+
+::: fragment
+```{r}
+vektor[c(1, 3)] #porad do vektoru vkladame pouze jeden "objekt"
+```
+
+**Pro výběr více hodnot nepoužíváme čárku!**
+
+```{webr-r}
+#| context: setup
+vektor <- c(a = 558, b = 67846, c = 8797)
+```
+
+```{webr-r}
+vektor[1, 3] #nezapomente na pocet dimenzi!
+```
+
+Na základě tohoto principu lze hodnoty vybírat pomocí různých způsobů:
+
+```{r}
+vektor[1:2] #prvni az druha hodnota
+vektor[-1] #vsechny hodnoty krome prvni (pozor: lze jen s cislem poradi!)
+```
+:::
+
+------------------------------------------------------------------------
+
+##### Lze vybírat i pomocí charakteristik jednotlivých hodnot?
+
+Nyní dokážeme vybrat hodnoty podle čísla jejich pozice. Co když chceme ale vybrat hodnoty podle jejich charakteristik?
+
+`vektor[vektor < 600]` = vyber z objektu vektor ty hodnoty, které splňují podmínku, že jsou menší než 600
+
+```{r}
+vektor < 600 #pouze a je TRUE
+#vektor[vektor < 600]) je proto defakto vektor["a"]
+```
+
+Proč nemůžeme jednoduše napsat `vektor[< 600]`?
+
+:::: fragment
+Při `< 600` **chybí levá stran**a; co je menší než 600?
+
+::: callout-important
+## Pro výběr se používají čistě logické hodnoty!
+
+Výběr defacto znamená, že se **R předá vektor s hodnotami TRUE/FALSE** o tom, zda má být hodnota na dané pozici do výběru zařazena.
+
+```{r}
+vektor < 600 #TRUE, FALSE, FALSE
+vektor[vektor < 600]
+vektor[c(TRUE, FALSE, FALSE)]
+```
+:::
+
+K výběru **lze samozřejmě použít i ostatní operátory**.
+
+```{r}
+#vyber ty hodnoty ktere jsou presne 67846
+vektor[vektor == 67846]
+
+#vyber hodnoty ktere jsou vetsi nez 600 a zaroven mensi nez 50 000
+vektor[vektor > 600 & vektor < 50000]
+```
+::::
+
+------------------------------------------------------------------------
+
+Vybírání specifických hodnot nemusíme ale používat pouze k jejich vyhledávání. **Můžeme pomocí tohoto principu i přiřazovat a přepisovat jednotlivé hodnoty**.
+
+```{r}
+x1 <- 1:20; x1
+length(x1) #kolik hodnot je ulozeno v x1?
+```
+
+Pokud chceme, aby 2. hodnota `x1` byla 55, jak ji můžeme přidat?
+
+```{r}
+x1[2] <- 55; x1
+```
+
+Co když ale chceme, aby číslo 55 bylo na pozici 42?
+
+```{r}
+x1[42] #v x1 v tuto chvili zadna hodnota na pozici 42 neni
+x1[42] <- 55; x1
+```
+
+------------------------------------------------------------------------
+
+### Procvičení
+
+1.  Vyber z následujícího vektoru poslední čtyři hodnoty
+
+    ```{webr-r}
+    x <- c(15, 87, 23, 91, 42, 68, 54, 78, 54, 45, 10, 98, 54, 98)
+    ```
+
+2.  Vyber všechny hodnoty z vektoru krom té se jménem `ageGroup`. Nevypisuj ručně nový vektor, použij k výběru funkce či operátory.
+
+```{webr-r}
+c(gender = NA, ageGroup = NA, activeVoters = NA,
+  country = "CZ", region = "Ostravsko", city = "Havířov")
+```
+
+------------------------------------------------------------------------
+
+### Samostatné cvičení
+
+```{r}
+#| echo: false
+countdown::countdown(minutes = 10,
+                     seconds = 0,
+                     start_immediately = FALSE,
+                     warn_when = 120,
+                     top = "0")
+```
+
+Vyberte z čísel 1878 až 2324 pouze ty, které jsou dělitelné třemi. Kolik jich je?
+
+::: callout-tip
+## Nápověda
+
+Zapřemýšlejte se nad tím, co to znamená, že je číslo dělitelné třemi. Je možné si tuto charakteristiku ověřit nějakým operátorem?
+
+Nezapomeňte, že indexace podle podmínek defacto není nic jiného než výběr hodnot pomocí TRUE a FALSE.
+:::
+
+------------------------------------------------------------------------
+
+#### Řešení
+
+Vyber z čísel 1878 až 2324 pouze ty, které jsou dělitelné třemi. Kolik jich je?
+
+::: fragment
+1.  Pro jednodušší zacházení s čísly si je uložíme jako proměnnou.
+
+    ```{r}
+    cisla <- 1878:2324
+    ```
+:::
+
+::: fragment
+2.  Co znamená, že je číslo dělitelné třemi?
+
+    Po dělení třemi po něm nezůstane žádný zbytek. Jak toto v R zjistíme?
+
+    ```{r}
+    cisla %% 3
+    ```
+:::
+
+::: fragment
+3.  Chceme vybrat pouze ta čísla, která jsou dělitelná třemi -\> nemají žádný zbytek -\> zbytek je 0. Jak to provedeme?
+
+    ```{r}
+    cisla %% 3 == 0
+    ```
+:::
+
+::: fragment
+4.  Máme v tuto chvíli sekvenci TRUE/FALSE hodnot, které popisují vlastnosti jednotivých hodnot ve vektoru `cisla`. Jak ji využijeme k indexaci?
+
+    ```{r}
+    cisla[cisla %% 3 == 0]
+    ```
+:::
+
+::: fragment
+5.  Vybrali jsme v tuto chvíli všechny čísla z 1878 až 2324, které jsou dělitelné třemi. Jak zjistíme, kolik jich je?
+
+    ```{r}
+    length(cisla[cisla %% 3 == 0]) #149
+    ```
+:::
+
+::: fragment
+Výpočet samozřejmě můžeme provést i bez vytváření proměnných.
+
+```{r}
+length((1878:2324)[1878:2324 %% 3 == 0])
+#pozor! pri tomto postupu je treba dat sekvenci do zavorky
+  #r nemilosrdne dela vyber hned z nejblizsi hodnoty u hranate zavorky
+```
+:::
+
+------------------------------------------------------------------------
+
+#### Matice
+
+Matice narozdíl od vektoru mají již dvě dimenze; řádky a sloupce. Pro výběr nám tak už nestačí pouze jedno číslo.
+
+Jak obě dimenze do výběru zapíšu? Vzpomeňte si na přehled ve [Vyhledávání pomocí \[ \]](#vyhledávání-pomocí)
+
+```{r}
+matice <- matrix(10:33, nrow = 4); matice
+
+matice[1,3] #prvni radek treti sloupec
+matice[2,5] #druhy radek, paty sloupec
+matice[ ,1] #vsechny hodnoty v prvnim sloupci
+matice[2, ] #vsechny hodnoty v druhem radku
+matice[1:3,5:6] #prvni az treti radek a paty az sesty sloupec
+```
+
+------------------------------------------------------------------------
+
+**Můžeme k výběru používat i jména sloupců a řádků?**
+
+```{r}
+dim(matice) #4 radky 6 sloupcu
+dimnames(matice) <- list(LETTERS[1:4], letters[1:6])
+#LETTERS a letters jsou v baseR ulozene objekty
+matice
+
+matice["A", "c"] #radek A, sloupec c
+matice["B", 3] #radek B, treti sloupec
+matice[,c("a", "c", "d")] #vsechny radky a sloupce a, c, d
+```
+
+**Při výběru hodnot z matice používáme totožné principy jako při výběru z vektorů; jen se musí pro výběr definovat více dimenzí.**[^2]
+
+[^2]: Při výběru pouze pomocí jedné numerické hodnoty se matice bude chovat jako vektor stočený cikcak. Vyzkoušejte si to ;)
+
+------------------------------------------------------------------------
+
+#### Výběr podle specifických hodnot
+
+Stejným způsobem, jako můžeme vybírat specifické hodnoty u vektoru, totéž můžeme provést i u matice.
+
+```{r}
+matice #zobrazeni pro prehled
+#vyber vsechny radky, ktere maji v druhem sloupci vetsi hodnotu nez 15
+matice[matice[,2] > 15,]
+```
+
+Z kódu je zřejmé, že budeme vybírat všechny sloupce. Ale co znamená `matice[,2] > 15` v řádcích?
+
+```{r}
+matice[,2] #vyber hodnoty vsech radku, druhy sloupec
+matice[,2] > 15 #ktere z techto radku maji hodnotu vyssi jak 15?
+```
+
+Pomocí tohoto kódu si vybereme pouze ty řádky, které splňují stanovenou podmínku.
+
+```{r}
+matice[matice[,2] > 15,]
+matice[c("C", "D"),] #totozny vysledek
+```
+
+::: callout-important
+## Třeba jasně definovat podmínky pro všechny sloupce a řádky
+
+Přemýšlejte nad tím takto: musí R vždy říct, jestli tam má každý sloupec či řádek zařadit; zda má být součástí výběru (TRUE).
+
+**Ukázka**
+
+```{r}
+matice[c("C", "D"),]
+matice[c(FALSE, FALSE, TRUE, TRUE),]
+```
+:::
+
+::: fragment
+Proč nemůžeme jednoduše použít následující kód?
+
+```{webr-r}
+#| context: setup
+matice <- matrix(10:33, nrow = 4)
+dimnames(matice) <- list(LETTERS[1:4], letters[1:6])
+```
+
+```{webr-r}
+matice["B" > 15, ]
+```
+:::
+
+::: fragment
+Huh, proč se nám vybrala celá matice?
+:::
+
+::: fragment
+```{r}
+"B" > 15 #porovnavame zda je text vetsi nez pismeno
+```
+:::
+
+::: fragment
+1.  Dojde k nucené konverzi do charakteru, aka
+
+    ```{r}
+    "B" > "15"
+    ```
+
+    Proč ale?
+:::
+
+::: fragment
+2.  Jednotlivá písmena jsou v R uložena podle abecedy; B je tedy tak na druhé pozici.
+
+    ```{r}
+    "2" > "15"
+    ```
+
+Jak to že je ale 2 \> 15?
+:::
+
+::: fragment
+3.  Neporovnáváme čísla, ale písmena - R hodnotí text "15" na základě prvního symbolu. A `2 > 1 = TRUE`
+:::
+
+::: fragment
+4.  Vznikne nám proto defakto následující pokyn:
+
+    ```{r}
+    matice[TRUE, ]
+    ```
+
+    Pro to, aby výběr matice fungoval, tak je potřeba, aby se definovaly všechny řádky. Zde jsme ale dodali pouze jednu hodnotu. Víme ale, že R si v některých případech dokáže hodnoty samo doplnit, viz [sekce Tvorba matice v druhé lekci.](https://luc-hoskova.github.io/introR_CUNI/materialy/02_struktury/02_prezentace/02_prezentace.html#/27)
+:::
+
+::: fragment
+5.  Ve výsledku jsme R zadali následující kód:
+
+    ```{r}
+    matice[c(TRUE, TRUE, TRUE, TRUE), ] #aka vyber vsechny radky
+    ```
+:::
+
+::: fragment
+**Proč vám toto celé říkám?**
+
+- Nemůžete počítat s tím, že když něco "pokazíte", nutně vám vyskočí error.
+
+- R má spoustu funkcí a pokynů, i já někdy narazím na mně zcela nové věci
+
+- **Kontrolujte si jednotlivé pokyny, které skládáte dohromady!**
+:::
+
+------------------------------------------------------------------------
+
+### Procvičení
+
+1.  Vyber z prvního řádku `matice` ty sloupce, které mají hodnoty větší jak 25 nebo menší jak 15.
+
+    ```{webr-r}
+
+    ```
+
+2.  Vyber ty řádky `matice`, které mají ve sloupci `c` hodnotu přesně 20.
+
+    ```{webr-r}
+
+    ```
+
+------------------------------------------------------------------------
+
+## Samostatné cvičení
+
+```{r}
+#| echo: false
+countdown::countdown(minutes = 5,
+                     seconds = 0,
+                     start_immediately = FALSE,
+                     warn_when = 120,
+                     top = "0")
+```
+
+::: callout-note
+## Zkušební datasety v R
+
+V R je nainstalováno několik datasetů určených k zkoušení si funkcí a celkovému hraní si. Datasety `HairEyeColor`, který budeme v následujícím procvičení používat, je právě jeden z nich. Pro jeho používání není potřeba je jakkoliv nahrávat či ukládat jako proměnné. Stačí si pouze zavolat jeho jméno.
+:::
+
+Kolik studentek, které se účastnily měření, má blond vlasy a zelené oči? Použijte dataset `HairEyeColor`.
+
+::: callout-tip
+## Vybírání dimenzí
+
+Pokud si nejste jisti jak postupovat, podívejte se znovu na poslední téma co jsme probírali a především na základ v [Vyhledávání pomocí \[ \]](#vyhledávání-pomocí) ;)
+:::
+
+------------------------------------------------------------------------
+
+#### Řešení
+
+Kolik studentek, které se účastnily měření, má blond vlasy a zelené oči?
+
+::: fragment
+1.  Nejdříve se podíváme na to, co je dataset `HairEyeColor` zač; jakou má strukturu? Jak vypadá?.
+
+    ```{r}
+    str(HairEyeColor) #jaka je struktura
+    head(HairEyeColor) #zobraz mi prvnich 6 radku
+    dim(HairEyeColor) #jake jsou dimenze objektu
+    is.array(HairEyeColor) #nejedna se o array?
+    ```
+:::
+
+::: fragment
+2.  Jedná se o array, takže je potřeba definovat výběr ve všech dimenzích.
+
+    ```{r}
+    HairEyeColor["Blond", "Green", "Female"]
+    ```
+:::
+
+------------------------------------------------------------------------
+
+#### Data frame
+
+Data frame a matice mají stejný počet dimenzí; **data frame tak můžeme indexovat stejným způsobem jako matici.**
+
+```{r}
+vek <- c(27,35,30,47,42)
+sex <- c("female","male","male","female","female")
+strana <-c("sin","sin","dx","dx","dx")
+ID <- c("SC_001", "SC_007", "SC_013", "SC_014", "SC_020")
+df <- data.frame(vek, strana, sex, row.names = ID); df
+
+df[1, 3] #prvni radek, treti sloupec
+df["SC_020", 1] #radek jmenem SC_020, prvni sloupec
+#radky ktere maji v druhem sloupci hodnotu "sin" a vsechny sloupce
+df[df[,2] == "sin",]
+```
+
+------------------------------------------------------------------------
+
+## Výběr hodnot specifického sloupce
+
+Data frame má narozdíl od matice ovšem jednu velkou výhodu; **můžeme indexovat přímo pomocí jmen sloupců**. Co to znamená?
+
+```{r}
+#vyber sloupec strana
+df["strana"]
+```
+
+::: callout-note
+## Výběr celého sloupce znamená i výběr všech řádků
+
+Proč zde nemusíme použít čárku? R defacto říkáme "vyber celý objekt jménem strana, včetně jeho struktury a pojmenování". A celý sloupec `strana` obsahuje hodnoty pro každý řádek.
+:::
+
+------------------------------------------------------------------------
+
+#### Můžu si takto zavolat i řádky?
+
+R automaticky usuzuje že data frame je poskládaný tak, že jednotlivá měření/vzorky/pozorování jsou zapsaná v řádcích, nikoliv ve sloupcích - jedná se o takzvaný **long formát dat**. To znamená, že usuzuje, že jednotlivé vektory, ze kterých se data frame skládá, budou sloupce.
+
+```{webr-r}
+#| context: setup
+vek <- c(27,35,30,47,42)
+sex <- c("female","male","male","female","female")
+strana <-c("sin","sin","dx","dx","dx")
+ID <- c("SC_001", "SC_007", "SC_013", "SC_014", "SC_020")
+df <- data.frame(vek, strana, sex, row.names = ID); df
+```
+
+```{webr-r}
+df["SC_001"] #v data frame neexistuje neco jako objekt SC_001
+```
+
+Více o long formátu a proč je dobré ho používat si řekneme během příští lekce při probírání konceptu "tidy data".
+
+------------------------------------------------------------------------
+
+## Past vedle pasti
+
+Možná si myslíte, že v tuto chvíli znáte veškeré základní způsoby indexace v `base R`. **Na vše samozřejmě existují "vyjímky"**.
+
+```{r}
+df["strana"]
+df[2]
+identical(df["strana"], df[2])
+```
+
+**Při výběru pouze jedné hodnoty u data frame R automaticky usoudí, že se jedná o výběr sloupce na této pozici.**
+
+------------------------------------------------------------------------
+
+```{r}
+df[2] #vyber druhy sloupec podle poradi
+df["strana"] #vyber druhy sloupec podle jmena
+df[ ,2] #vyber druhy sloupec, vsechny radky
+df[ ,1:2] #vyber prvni a druhy sloupec, vsechny radky
+```
+
+**Proč nám výsledky vycházejí někdy jako vektor a jindy jako data frame?**
+
+------------------------------------------------------------------------
+
+Jak bylo zmíněno v sekci [Výběr celého sloupce znamená i výběr všech řádků], **výběrem sloupce vybíráme objekt, který tvoří data frame - nikoliv pouze hodnoty**. R proto vrátí část data frame, včetně struktur, popisků a všeho - vrátí se nám proto **data frame o jednom sloupci**.
+
+```{r}
+df["vek"]
+df[2]
+```
+
+------------------------------------------------------------------------
+
+Když ovšem provedeme výběr definicí `df[ ,"strana"]`, tak dochází k jinému pokynu. R totiž říkáme následující:
+
+**Vyber hodnoty v druhém sloupci, a to pro všechny řádky.**
+
+A co je výsledkem řady hodnot? Vektor.
+
+```{r}
+df[ ,"vek"]
+df[ ,2]
+```
+
+Je ovšem možné **přinutit R, aby si zachovalo původní data frame strukturu**.
+
+```{r}
+df[ ,"vek", drop = FALSE]
+df[ ,2, drop = FALSE]
+```
+
+Argument `drop = FALSE` nám totiž nuceně udrží i výběr takovéhoto typu jako data frame.
+
+::: callout-important
+## Nezapomeňte, že indexace je defacto typ funkce!
+
+Provádíme akci na základě určitých parametrů, která provede změny na datech.
+
+Podívejte se v nápovědě na funkci `extract` ;).
+:::
+
+```{r}
+df[ ,2, drop = TRUE]
+df[ ,2, drop = FALSE]
+df[ ,2] #argument defaultne urceny jako TRUE
+```
+
+------------------------------------------------------------------------
+
+Proč nám **při výběru hodnot z více sloupců a libovolného počtu řádku ovšem opět vznikne data frame**?
+
+```{r}
+df[2,c("vek", "strana")]
+df[ ,c("vek", "strana")]
+```
+
+*Nápověda: výsledek nám může vrátit hodnoty různého datového typu*
+
+::: fragment
+Nelze vrátit vektor, který obsahuje hodnoty v jiné podobě než jednodimenzionálně poskládané za sebou. Stejně tak matice nemůže obsahovat více data typů.
+
+Jediným možným řešením je proto **strukturovat data jako data frame**.
+:::
+
+------------------------------------------------------------------------
+
+**Co znamená `[[x]]`?**
+
+Někdy se můžete setkat s tím, že údaj, pomocí kterého se indexuje, je zapsaný v dvojtých hranatých závorkách. Co to znamená?
+
+```{r}
+df[["strana"]] #vyber mi prevek s jmenem "strana"
+df[[2]] #vyber mi druhy prvek
+```
+
+**Dvojité hranaté závorky nám říkají; vyber mi prvek `x` a vše, co se v něm nachází.**
+
+Jednotlivé prvky data frame jsou vektory, proto nám indexace vrátí vektor hodnot.
+
+------------------------------------------------------------------------
+
+## Seznam způsobů indexace data frame a jejich výsledků
+
+| Způsob indexace           | Výsledek   |
+|---------------------------|------------|
+| `df[,"col"]`              | vektor     |
+| `df[,"col",drop = FALSE]` | data frame |
+| `df["col"]`               | data frame |
+| `df[["col"]]`             | vektor     |
+| `df$col`                  | vektor     |
+
+------------------------------------------------------------------------
+
+### Procvičení
+
+1.  Vyber první sloupec v data frame `df` jako vektor i data frame.
+
+    ```{webr-r}
+
+    ```
+
+2.  Vyber první a poslední řádek data frame `df.`
+
+    ```{webr-r}
+
+    ```
+
+------------------------------------------------------------------------
+
+### Vyhledávání pomocí \$
+
+Při vytváření indexování specificky pojmenovaného sloupce se někdy používá symbol \$.
+
+```{r}
+#vyber hodnoty sloupce strana
+df[,"strana"]
+df$strana
+```
+
+> **symbol `$` provede výběr hodnot ze specifické komponenty datové struktury podle jejího názvu**
+>
+> > `list/data frame ve kterém se hledá$název objektu, který ho tvoří`
+
+------------------------------------------------------------------------
+
+Jen tak ze zvědavosti, lze tento typ indexace použít i u matice?
+
+```{webr-r}
+matice #zobrazeni pro prehled
+matice$a
+```
+
+*Nápověda: jaká je definice data frame a matice?*
+
+:::: fragment
+Zatímco matice jsou defacto pouze hodnoty jednoho data typu poskládané do řádků a sloupců, které mohou být pojmenované, **data frame je objekt složený z jiných objektů**.
+
+::: fragment
+Jaká je struktura matice?
+
+```{r}
+str(matice)
+```
+
+Jaká je struktura data frame?
+
+```{r}
+str(df)
+```
+:::
+::::
+
+------------------------------------------------------------------------
+
+#### Kdy použijeme výběr pomocí \$?
+
+Kdykoliv, kdy potřebujeme **pracovat s čistými hodnotami, nikoliv celou datovou strukturou**.
+
+Příkladem může být jak čistá indexace, ale i přepisování, nebo třeba i doplňování dalších hodnot.
+
+Několik z možností si probereme v následující části.
+
+------------------------------------------------------------------------
+
+**Indexace**
+
+```{r}
+#vyber radky, ktere maji ve sloupci "vek" hodnotu > 30
+df[df$vek > 30, ]
+```
+
+Jak to funguje? Totožně jako u jakékoliv jiné indexace; výběrem `TRUE` a `FALSE` hodnot.
+
+```{r}
+df$vek #vektor hodnot
+df$vek > 30 #jsou hodnoty vetsi nez 30
+df[df$vek > 30, ] #vyber radky dle tohoto vektoru
+df[c(FALSE, TRUE, FALSE, TRUE, TRUE), ] #dukaz vyberu
+```
+
+::: callout-tip
+## Zjištění pořadí řádku
+
+Co když bychom chtěli ale znát pořadí (číslo) řádku?
+
+Funkce `which` zjistí, pro které pozice řádků v logickém vektoru či array platí, že jsou pravdivé.
+
+```{r}
+df$vek > 30
+which(df$vek > 30)
+```
+:::
+
+------------------------------------------------------------------------
+
+Další možnost je například **přepis hodnot**.
+
+```{r}
+#ve sloupci "strana" prepis hodnoty nasledovne:
+  #hodnoty "sin" prepis jako "leva"
+  #nasledne hodnoty "dx" prepis jako "prava"
+df$strana[df$strana == "sin"] <- "leva"
+df
+```
+
+Co se v tomto kódu provede?
+
+```{r}
+df$strana #vektor hodnot
+df$strana == "dx" #plati na hodnoty tato podminka?
+df$strana[df$strana == "dx"] #vyber ty hodnoty, pro ktere je podminka TRUE
+df$strana[df$strana == "dx"] <- "prava" #prepis tyto hodnoty uvnitr data frame "df"
+df
+```
+
+------------------------------------------------------------------------
+
+Nakonec si vyzkoušíme i **přiřazování dalších hodnot**.
+
+```{r}
+#k hodnotam ze sloupce "vek" pridej cisla od 1 do 10
+c(df$vek, 1:10)
+```
+
+Přiřazováním ale můžeme i **vytvářet celé další sloupce**.
+
+```{r}
+dim(df)
+df$score <- 1:nrow(df)
+df
+dim(df)
+```
+
+Co jsme zde provedli?
+
+- `dim(df)`: kolik dimenzí má df
+
+- `1:nrow(df)`: vektor, který má v sobě tolik hodnot co `df` řádků
+
+- `df$score <- 1:nrow(df)`: ulož vektor jako hodnoty ve sloupci `score`
+
+------------------------------------------------------------------------
+
+### Procvičení
+
+::: callout-tip
+## Zkušební datasety v balíčku `dplyr`
+
+V balíčku `dplyr` je nainstalováno několik datasetů určených k zkoušení si funkcí a celkovému hraní si, obdobně jako v baseR. Dataset `storms`, který budeme v následujícím procvičení používat, je právě jedním z nich. **Pro jejich používání je potřeba mít balíček načtený.** Dataset `iris` je součástí baseR.
+:::
+
+1.  Jak průměrně rychlé byly větry (`wind`) v roce, kdy jste se narodili (`year`)? Použijte dataset `dplyr::storms`.
+
+```{webr-r}
+
+```
+
+2.  Vyber z datasetu `iris` všechny měření, kdy délka kalichu květiny (`Sepal.Length`) je menší než 5, nebo jejich šířka (`Sepal.Width`) je větší než 3.5 a zároveň se jedná o druh (`Species`) setosa.
+
+```{webr-r}
+
+```
+
+3.  Jaká je průměrná délka okvětních lístků (`Petal.Lenght`) pro druh setosa, poté co jsme provedli filtrování v předchozím cvičení?
+
+```{webr-r}
+
+```
+
+------------------------------------------------------------------------
+
+## Samostatné cvičení
+
+```{r}
+#| echo: false
+countdown::countdown(minutes = 15,
+                     seconds = 0,
+                     start_immediately = FALSE,
+                     warn_when = 120,
+                     top = "0")
+```
+
+**Nahrajte si data uložená v souboru `bikes.RData`.** Ten obsahuje přehled testování motorek, kdy každý stroj dostal určitý počet bodů za hodnocení rychlosti (`speed`), pohodlnosti na vzdálenost (`dist`) a pak ještě celkové hodnocení od nezávislého odborníka (`rating`), kdy 1 je nejlepší, 5 je nejhorší.
+
+1.  Vyberte motorky, které měly každá dohromady počet bodů z hodnocení `speed` a `dist` sice celkem menší než 50, ale i tak dostaly `rating` lepší než 3. Vypište jejich názvy.
+
+**Bonus:** Přepiš hodnoty ve sloupci `dist` v tomto výběru tak, že pokud je hodnota menší jak 20, bude nahrazena slovy "pod dvacet", pokud bude větší nebo rovno 20, bude nahrazena slovy "dvacet +".
+
+------------------------------------------------------------------------
+
+#### Řešení úlohy 1)
+
+Vyberte motorky, které měli počet bodů z obou hodnocení dohromady sice menší než 50, ale i tak dostaly rating lepší než 3. Vypište jejich názvy.
+
+::: fragment
+1.  Podíváme se na strukturu datového objektu `bikes` a necháme si vyjet prvních několik řádků. Vidíme, že se jedná o data frame, takže k vyhledávání můžeme používat přímo názvy sloupců.
+
+    ```{r}
+    #| label: setup
+    #| include: false
+    load("bikes.RData")
+    library(dplyr)
+    ```
+
+    ```{r}
+    str(bikes)
+    head(bikes)
+    ```
+:::
+
+::: fragment
+2.  Vyber ty řádky, kde součet z hodnot ve sloupcích `speed` a `dist` je \< 50, a zároveň hodnota ve sloupci `rating` je \< 3.
+
+    ```{r}
+    bikes[bikes$speed + bikes$dist < 50 & bikes$rating < 3,]
+    ```
+:::
+
+::: fragment
+3.  Pro snažší práci s tímto výběrem si ho pojmenujeme a uložíme.
+
+    ```{r}
+    divneHodnoceni <- bikes[bikes$speed + bikes$dist < 50 & bikes$rating < 3,]
+    ```
+:::
+
+::: fragment
+4.  Vypíšeme si názvy řádků tohoto výběru.
+
+    ```{r}
+    rownames(divneHodnoceni)
+    ```
+:::
+
+------------------------------------------------------------------------
+
+#### Řešení bonusové úlohy
+
+Přepiš hodnoty ve sloupci `dist` v tomto výběru tak, že pokud je hodnota menší jak 20, bude nahrazena slovy "pod dvacet", pokud bude větší nebo rovno 20, bude nahrazena slovy "dvacet +".
+
+::: fragment
+1.  Vybereme hodnoty ze sloupce `dist` které jsou \< 20 a přepíšeme je na charaktery "pod dvacet".
+
+    ```{r}
+    divneHodnoceni$dist[divneHodnoceni$dist < 20] <- "pod dvacet"
+    ```
+:::
+
+::: fragment
+2.  Podíváme se na to, jaká je nyní struktura sloupce `dist`.
+
+    ```{r}
+    str(divneHodnoceni$dist)
+    ```
+:::
+
+::: fragment
+3.  Hodnoty se nuceně převedly na charaktery; není možné mít v jednom vektoru numeric a character hodnoty. Proto dále nemůžeme použít operátory \> nebo \<, ale použijeme místo toho operátory != aka "není přesně".
+
+    ```{r}
+    divneHodnoceni$dist[divneHodnoceni$dist != "pod dvacet"] <- "dvacet +"
+    divneHodnoceni
+    ```
+:::
+
+------------------------------------------------------------------------
+
+### List
+
+Principy, které jsme se naučili na data frame, nyní můžeme použít k indexování listu.
+
+```{r}
+lst <- list(osoba = list(jmeno = "Anna",
+                         prijmeni = "Novotná"),
+            povolani = "uklizecka",
+            vek = 67); lst
+
+str(lst) #list, co ma v sobe tri dalsi objekty (jeden je take list)
+```
+
+------------------------------------------------------------------------
+
+**Jakým způsobem si můžeme z listu vybrat jednotlivé jeho části?**
+
+```{r}
+lst["vek"] #vyber objekt "vek"
+str(lst["vek"]) #vraci list
+lst[["vek"]] #vyber co se nachazi v objektu "vek"
+str(lst[["vek"]]) #vraci vektor
+lst$vek #vyber hodnoty z objektu "vek"
+str(lst$vek) #vraci vektor
+lst[2] #vyber druhy objekt
+lst[2:3] #vyber druhy az treti objekt
+```
+
+------------------------------------------------------------------------
+
+Co když ale nevybíráme jednoduchou část listu, jako třeba vektor? **Co když se jedná o další list?**
+
+```{r}
+lst["osoba"] #vyber objekt "osoba"
+str(lst["osoba"])
+lst[["osoba"]] #vyber obsah objektu "osoba"
+str(lst[["osoba"]])
+lst$osoba #vyber obsah objektu jmenem "osoba"
+str(lst$osoba)
+```
+
+**A co když nechceme vybrat pouze ten list, ale přímo hodnoty v něm?**
+
+```{r}
+lst$osoba$jmeno
+lst[["osoba"]][["prijmeni"]]
+```
+
+------------------------------------------------------------------------
+
+**Rozdíl mezi `[[]]` a `$`**
+
+Možná si říkáte, proč vůbec potřebujeme tyto dva druhy indexace. Nedělá to přeci jen to samé?
+
+```{r}
+identical(lst[["osoba"]], lst$osoba)
+```
+
+::: callout-important
+## Důležité je se dívat na to, jakým způsobem vkládáme do indexace.
+
+- indexace `$` vždy volá specifický název
+
+- indexace `[[]]` volá to, co se jmenuje stejně jako hodnota uvnitř závorek
+
+```{r}
+x <- "osoba"
+lst[[x]] #vyber objekty co se jmenuji stejne jako obsah hodnoty x
+lst$x #vyber objekt s nazvem x
+```
+:::
+
+------------------------------------------------------------------------
+
+## Procvičení
+
+1.  Přidejte paní Anně Novákové další povolání.
+
+    ```{webr-r}
+    #| context: setup
+    lst <- list(osoba = list(jmeno = "Anna",
+    prijmeni = "Novotná"),
+      povolani = "uklizecka",
+      vek = 67)
+    ```
+
+    ```{webr-r}
+
+    ```
+
+2.  Přidejte informace o jejích dvou dětech; každé ve vlastním listu se jménem a příjmením, dohromady pak ve společném listu "deti".
+
+```{webr-r}
+
+```
+
+------------------------------------------------------------------------
+
+## Indexace pomocí funkcí balíčku `dplyr`
+
+V tuto chvíli **víme, na jakém principu funguje indexace v R**, a s jakými symboly a způsoby provedení se můžete běžně setkat. Některé z těchto procesů indexace jsou ale dost krkolomné, nebo vyžadují od uživatele repetitivní psaní kódu.
+
+Co kdyby existovalo něco... *jednoduššího*?
+
+![](images/clipboard-4182817353.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+### funkce `dplyr::select`
+
+> Vyber sloupce z data frame
+>
+> `select(název data frame, název sloupce)`
+
+```{r}
+select(bikes, speed)
+```
+
+To nevypadá tak impresivně, že? Vždyť to si mohu napsat i jako `bikes$speed`...
+
+Co když ale máte sloupců na výběr podstatně více?
+
+```{r}
+str(storms) #tibble "storms" ma 13 sloupcu
+select(storms, lat, long, year, last_col())
+select(storms, 1:4, starts_with(c("w", "h")))
+```
+
+------------------------------------------------------------------------
+
+### funkce `dplyr::filter`
+
+> Vyber řádky na základě podmínky
+>
+> `filter(název data frame, podmínky hodnot ve sloupcích)`
+
+```{r}
+filter(storms, wind > 10,
+       wind < 60,
+       name %in% c("Jeanne", "Georges"),
+       year == 1980,
+       status != "disturbance")
+```
+
+------------------------------------------------------------------------
+
+A co kdybychom to **spojili dohromady**?
+
+```{r}
+filtrovanaData <- filter(storms,
+                         year %in% 1990:2000,
+                         wind > 50,
+                         !is.na(category), #neni NA
+                         month == 6); filtrovanaData
+
+select(filtrovanaData, name, year, wind)
+```
+
+------------------------------------------------------------------------
+
+## Příprava na další hodinu
+
+Stáhněte si data, které budou přiloženy u lekce ve výukových materiálech. **Nezapomeňte si je uložit do dedikované složky, žádné "najdu to ve stažených souborech"!**
+
+V příští lekci budeme pracovat s nahráváním dat a s projekty, proto je opravdu potřeba v tom mít pořádek.
+
+## Domácí úkol
+
+1.  Vyber z následujícího vektoru každou pátou hodnotu
+
+    ```{r}
+    seq(15.2, 45.7, 0.56)
+    ```
+
+2.  Z datasetu (co je nahraný v R) jménem `airquality`, který obsahuje informace o měření kvality vzduchu v NYC, vyber hodnoty ze sloupce `Temp` z prvního týdne v květnu.
+
+3.  K datasetu `airquality` přidejte nový sloupec s názvem `Weather` který bude obsahovat informaci (text `hot`), zda hodnoty ve sloupci `Temp` jsou vyšší než 70. Pokud není vyšší jako 70, bude obsahovat text `cold`.
+
+**Bonus:** Pokuste se zjistit, jak si v nápovědě můžete najít seznam nahraných datasetů v R (`iris`, `cars`, `dplyr::starwars` a jiné)
+
+Skript s výpočtem zašlete nejpozději do pátku před příští hodinou na [lucie.hoskova\@ruk.cuni.cz](mailto:lucie.hoskova@ruk.cuni.cz)
+
+## Tipy navíc pro samostudium
+
+### Vyhledání hodnoty v celém datasetu
+
+Co kdybychom chtěli zjisti, zda se určitá hodnota nachází kdekoliv v datasetu?
+
+Toho můžeme dosáhnout pomocí několika funkcí.
+
+```{r}
+any(iris == 1) #je v datasetu iris hodnota 1?
+which(iris == 1, arr.ind = TRUE) #kde se nachazi?
+iris[23,3] #kontrola
+```
+
+------------------------------------------------------------------------
+
+### Unikátní hodnoty v data frame
+
+Funkce `unique` nám sice umí vrátit jedinečné hodnoty, musíme přitom ale pracovat čistě s vektorem.
+
+```{r}
+unique(iris$Species)
+```
+
+Nešlo by to provést tak, aby se nám vrátil zase data frame?
+
+K tomuto můžeme použít funkci `dplyr::distinct()`.
+
+```{r}
+dplyr::distinct(iris, Species)
+```
