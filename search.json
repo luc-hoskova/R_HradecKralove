@@ -2,7 +2,7 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Processing Research Data Using R",
+    "title": "Research data analysis with R",
     "section": "",
     "text": "The ability to use computer software or scripting languages for data analysis is now an essential part of the skill set of scientific and academic staff. In this course, you will learn how to process your research data using the open-source R language in the RStudio environment."
   },
@@ -506,37 +506,37 @@
   {
     "objectID": "index.html#about-the-course",
     "href": "index.html#about-the-course",
-    "title": "Processing Research Data Using R",
+    "title": "Research data analysis with R",
     "section": "",
     "text": "The ability to use computer software or scripting languages for data analysis is now an essential part of the skill set of scientific and academic staff. In this course, you will learn how to process your research data using the open-source R language in the RStudio environment."
   },
   {
     "objectID": "index.html#course-objectives",
     "href": "index.html#course-objectives",
-    "title": "Processing Research Data Using R",
+    "title": "Research data analysis with R",
     "section": "Course Objectives",
     "text": "Course Objectives\nThe aim of the course is to equip participants with practical skills for working efficiently with data in R and RStudio, so that they can independently process, analyse, and present their research findings. They will learn how to organise projects systematically and prepare and transform data into a form suitable for visualisation and analysis. The course also develops the ability to critically select and use statistical and visualisation methods, interpret their outputs, and take into account the limitations of individual approaches. Graduates of the course will therefore be able to apply R in their own research practice, improve the quality of their analyses, and increase their transparency and credibility."
   },
   {
     "objectID": "index.html#course-content",
     "href": "index.html#course-content",
-    "title": "Processing Research Data Using R",
+    "title": "Research data analysis with R",
     "section": "Course Content",
     "text": "Course Content\nThe course is designed as a series of eleven lectures whose content builds progressively. The content is divided into three sections:\n\nintroduction to R and data preparation for subsequent analysis\ndata visualisation,\nstatistical analysis.\n\nAn overview of the content of individual lectures can be found in the course syllabus."
   },
   {
     "objectID": "index.html#requirements-for-successfully-completing-the-course-and-obtaining-the-microcredential",
     "href": "index.html#requirements-for-successfully-completing-the-course-and-obtaining-the-microcredential",
-    "title": "Processing Research Data Using R",
+    "title": "Research data analysis with R",
     "section": "Requirements for Successfully Completing the Course and Obtaining the Microcredential",
     "text": "Requirements for Successfully Completing the Course and Obtaining the Microcredential\nTo obtain the microcredential, participants must meet the following requirements:\n\nat least 80% attendance\nsubmission of ongoing homework assignments\ncompletion of a final project\n\nIn the event of illness or another unexpected situation resulting in a prolonged absence, an individual arrangement will be made to compensate for the missed teaching."
   },
   {
     "objectID": "index.html#location-and-class-times",
     "href": "index.html#location-and-class-times",
-    "title": "Processing Research Data Using R",
+    "title": "Research data analysis with R",
     "section": "Location and Class Times",
-    "text": "Location and Class Times\nClasses will take place every other Tuesday during the autumn semester (mid-September to early February). The dates of individual classes are listed in the syllabus.\nClasses run from 09:00 to 12:00 (including breaks).\nTeaching is in person only and takes place at the Charles University Central Library.\nThe classroom has spare laptops available for exceptional loan during a class, if needed."
+    "text": "Location and Class Times\nClasses will take place every other Tuesday during the autumn semester (mid-September to early February). The dates of individual classes are listed in the syllabus.\nClasses run from 12:00 to 12:00 (including breaks).\nTeaching is in person only and takes place at the Charles University Central Library.\nThe classroom has spare laptops available for exceptional loan during a class, if needed."
   },
   {
     "objectID": "sylabus.html#introductory-session-15.09.2026",

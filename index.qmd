@@ -1,5 +1,5 @@
 ---
-title: "Processing Research Data Using R"
+title: "Research data analysis with R"
 ---
 
 ## About the Course

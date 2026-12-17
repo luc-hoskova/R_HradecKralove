@@ -3,7 +3,7 @@ project:
   output-dir: .
   
 website:
-  title: "Zpracovávání dat v R"
+  title: "Research data analysis with R"
   navbar:
     pinned: true
     left:

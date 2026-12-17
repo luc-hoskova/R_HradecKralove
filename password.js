@@ -222,41 +222,41 @@ document.addEventListener("DOMContentLoaded", function () {
       <div class="introR-access-card" aria-labelledby="introR-access-heading">
         <div class="introR-access-badge">
           <a href="https://luc-hoskova.github.io/introR_CUNI/" aria-label="Přejít na domovskou stránku kurzu">
-            Zpracování výzkumných dat v R
+            Research data analysis with R
           </a>
         </div>
 
-        <h1 id="introR-access-heading" class="introR-access-title">Přístup k výukovým materiálům</h1>
-        <p class="introR-access-subtitle">Výukové materiály jsou určeny aktivním studentům kurzu. Pro přístup zadejte heslo.</p>
+        <h1 id="introR-access-heading" class="introR-access-title">Access to the course materials</h1>
+        <p class="introR-access-subtitle">The course materials are accesible only to the active participants. To gain access, type in the course password.</p>
 
         <form class="introR-access-form" novalidate aria-describedby="introR-access-error">
-          <label class="introR-access-label" for="introR-access-password">Heslo</label>
+          <label class="introR-access-label" for="introR-access-password">Password</label>
           <input
             id="introR-access-password"
             class="introR-access-input"
             type="password"
-            placeholder="Zadejte heslo"
+            placeholder="Type in password"
             autocomplete="current-password"
             inputmode="text"
-            aria-label="Heslo pro přístup"
+            aria-label="Password"
             aria-required="true"
             required
           />
 
           <label class="introR-access-checkbox" for="introR-show-password-toggle">
-            <input id="introR-show-password-toggle" type="checkbox" aria-label="Zobrazit heslo při psaní" />
-            Zobrazit heslo
+            <input id="introR-show-password-toggle" type="checkbox" aria-label="Show the password" />
+            Show the password
           </label>
 
-          <button id="introR-access-submit" class="introR-access-button" type="submit" aria-label="Otevřít přístup ke kurzu">
-            Otevřít
+          <button id="introR-access-submit" class="introR-access-button" type="submit" aria-label="Access the course materials">
+            Access
           </button>
 
           <p id="introR-access-error" class="introR-access-error" aria-live="polite" aria-atomic="true"></p>
         </form>
 
         <div class="introR-access-contact">
-          V případě komplikací mě kontaktujte na
+          In case of any problem contact me at
           <a href="mailto:lucie.hoskova@ruk.cuni.cz" aria-label="Napište e-mail na Lucii Hoskova">
             lucie.hoskova@ruk.cuni.cz
           </a>
@@ -275,7 +275,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     toggleCheckbox.addEventListener("change", function () {
       passwordInput.type = toggleCheckbox.checked ? "text" : "password";
-      passwordInput.setAttribute("aria-label", toggleCheckbox.checked ? "Heslo pro přístup, aktuálně zobrazené" : "Heslo pro přístup");
+      passwordInput.setAttribute("aria-label", toggleCheckbox.checked ? "Password visible" : "Password");
     });
 
     function attemptAccess(event) {
@@ -292,7 +292,7 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      errorText.textContent = "Nesprávné heslo. Zkuste to znovu.";
+      errorText.textContent = "Incorrect password. Please try again.";
       passwordInput.value = "";
       passwordInput.setAttribute("aria-invalid", "true");
       passwordInput.focus();
