@@ -18,11 +18,11 @@ The course is designed as a series of eleven lectures whose content builds off e
 -   **data visualisation,**
 -   **statistical analysis**.
 
-An overview of the content of individual lectures can be found in the course [syllabus](https://luc-hoskova.github.io/R-HradecKralove/syllabus.html).
+An overview of the content of individual lectures can be found in the course [syllabus](https://luc-hoskova.github.io/R_HradecKralove/syllabus.html).
 
 ## Location and class times
 
-Classes will take place **every other Thursday** during the spring semester (**January to early June**). The dates of individual classes are listed in the [syllabus](https://luc-hoskova.github.io/R-HradecKralove/syllabus.html).
+Classes will take place **every other Thursday** during the spring semester (**January to early June**). The dates of individual classes are listed in the [syllabus](https://luc-hoskova.github.io/R_HradecKralove/syllabus.html).
 
 Classes run from **12:00 to roughly 15:30** (including breaks). While the lectures themselves are structured to be three hours long, in case of questions and extra explanations needed, the lesson might run few minutes longer.
 
