@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Syllabus – Zpracovávání dat v R</title>
+<title>Syllabus – Research data analysis with R</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -85,7 +85,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Zpracovávání dat v R</span>
+    <span class="navbar-title">Research data analysis with R</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -102,14 +102,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="./teachingMaterials.html"> <i class="bi bi-book" role="img" aria-label="textbook icon">
 </i> 
-<span class="menu-text">Course Materials Autumn Semester 2026</span></a>
+<span class="menu-text">Course Materials</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="https://forms.office.com/e/c5CYh4LfQS"> 
-<span class="menu-text">Zpětná vazba</span></a>
-  </li>  
   <li class="nav-item">
     <a class="nav-link" href="mailto:lucie.hoskova@ruk.cuni.cz"> <i class="bi bi-envelope-at" role="img" aria-label="envelope with at symbol icon">
 </i> 
@@ -133,20 +129,20 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
         <nav id="TOC" role="doc-toc" class="toc-active">
-    <h2 id="toc-title">Na stránce</h2>
+    <h2 id="toc-title">On the page</h2>
    
   <ul>
-  <li><a href="#introductory-session-15.09.2026" id="toc-introductory-session-15.09.2026" class="nav-link active" data-scroll-target="#introductory-session-15.09.2026">1. Introductory Session (15.09.2026)</a></li>
-  <li><a href="#data-structures-29.09.2026" id="toc-data-structures-29.09.2026" class="nav-link" data-scroll-target="#data-structures-29.09.2026">2. Data Structures (29.09.2026)</a></li>
-  <li><a href="#indexing-13.10.2026" id="toc-indexing-13.10.2026" class="nav-link" data-scroll-target="#indexing-13.10.2026">3. Indexing (13.10.2026)</a></li>
-  <li><a href="#data-import-and-transformation-27.10.2026" id="toc-data-import-and-transformation-27.10.2026" class="nav-link" data-scroll-target="#data-import-and-transformation-27.10.2026">4. Data Import and Transformation (27.10.2026)</a></li>
-  <li><a href="#functions-10.11.2026" id="toc-functions-10.11.2026" class="nav-link" data-scroll-target="#functions-10.11.2026">5. Functions (10.11.2026)</a></li>
-  <li><a href="#introduction-to-data-visualisation-and-working-with-plots-in-r-24.11.2026" id="toc-introduction-to-data-visualisation-and-working-with-plots-in-r-24.11.2026" class="nav-link" data-scroll-target="#introduction-to-data-visualisation-and-working-with-plots-in-r-24.11.2026">6. Introduction to Data Visualisation and Working with Plots in R (24.11.2026)</a></li>
-  <li><a href="#advanced-data-visualisation-08.12.2026" id="toc-advanced-data-visualisation-08.12.2026" class="nav-link" data-scroll-target="#advanced-data-visualisation-08.12.2026">7. Advanced Data Visualisation (08.12.2026)</a></li>
-  <li><a href="#maps-3d-and-interactive-plots-05.01.2026" id="toc-maps-3d-and-interactive-plots-05.01.2026" class="nav-link" data-scroll-target="#maps-3d-and-interactive-plots-05.01.2026">8. Maps, 3D, and Interactive Plots (05.01.2026)</a></li>
-  <li><a href="#data-types-and-descriptive-statistics-19.01.2027" id="toc-data-types-and-descriptive-statistics-19.01.2027" class="nav-link" data-scroll-target="#data-types-and-descriptive-statistics-19.01.2027">9. Data Types and Descriptive Statistics (19.01.2027)</a></li>
-  <li><a href="#introduction-to-inferential-statistics-02.02.2027" id="toc-introduction-to-inferential-statistics-02.02.2027" class="nav-link" data-scroll-target="#introduction-to-inferential-statistics-02.02.2027">10. Introduction to Inferential Statistics (02.02.2027)</a></li>
-  <li><a href="#categorical-data-analysis-correlation-and-regression-16.02.2027" id="toc-categorical-data-analysis-correlation-and-regression-16.02.2027" class="nav-link" data-scroll-target="#categorical-data-analysis-correlation-and-regression-16.02.2027">11. Categorical Data Analysis, Correlation, and Regression (16.02.2027)</a></li>
+  <li><a href="#introductory-session" id="toc-introductory-session" class="nav-link active" data-scroll-target="#introductory-session">1. Introductory session</a></li>
+  <li><a href="#data-structures" id="toc-data-structures" class="nav-link" data-scroll-target="#data-structures">2. Data structures</a></li>
+  <li><a href="#indexing" id="toc-indexing" class="nav-link" data-scroll-target="#indexing">3. Indexing</a></li>
+  <li><a href="#data-import-and-transformation" id="toc-data-import-and-transformation" class="nav-link" data-scroll-target="#data-import-and-transformation">4. Data import and transformation</a></li>
+  <li><a href="#functions" id="toc-functions" class="nav-link" data-scroll-target="#functions">5. Functions</a></li>
+  <li><a href="#introduction-to-data-visualisation-in-base-r-and-ggplot" id="toc-introduction-to-data-visualisation-in-base-r-and-ggplot" class="nav-link" data-scroll-target="#introduction-to-data-visualisation-in-base-r-and-ggplot">6. Introduction to data visualisation in base R and ggplot</a></li>
+  <li><a href="#advanced-data-visualisation" id="toc-advanced-data-visualisation" class="nav-link" data-scroll-target="#advanced-data-visualisation">7. Advanced data visualisation</a></li>
+  <li><a href="#maps-3d-and-interactive-plots" id="toc-maps-3d-and-interactive-plots" class="nav-link" data-scroll-target="#maps-3d-and-interactive-plots">8. Maps, 3D, and interactive plots</a></li>
+  <li><a href="#data-types-and-descriptive-statistics" id="toc-data-types-and-descriptive-statistics" class="nav-link" data-scroll-target="#data-types-and-descriptive-statistics">9. Data types and descriptive statistics</a></li>
+  <li><a href="#introduction-to-inferential-statistics" id="toc-introduction-to-inferential-statistics" class="nav-link" data-scroll-target="#introduction-to-inferential-statistics">10. Introduction to inferential statistics</a></li>
+  <li><a href="#categorical-data-analysis-correlation-and-regression" id="toc-categorical-data-analysis-correlation-and-regression" class="nav-link" data-scroll-target="#categorical-data-analysis-correlation-and-regression">11. Categorical data analysis, correlation and regression</a></li>
   </ul>
 </nav>
     </div>
@@ -172,45 +168,45 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="introductory-session-15.09.2026" class="level2">
-<h2 class="anchored" data-anchor-id="introductory-session-15.09.2026">1. Introductory Session (15.09.2026)</h2>
+<section id="introductory-session" class="level2">
+<h2 class="anchored" data-anchor-id="introductory-session">1. Introductory session</h2>
 <ul>
 <li>getting familiar with the <a href="https://posit.co/download/rstudio-desktop">RStudio</a> IDE</li>
 <li>projects and script organisation</li>
-<li>help</li>
+<li>help tab</li>
 <li>operators</li>
 <li>assigning values to variables</li>
 <li>data types in R</li>
 </ul>
 </section>
-<section id="data-structures-29.09.2026" class="level2">
-<h2 class="anchored" data-anchor-id="data-structures-29.09.2026">2. Data Structures (29.09.2026)</h2>
+<section id="data-structures" class="level2">
+<h2 class="anchored" data-anchor-id="data-structures">2. Data structures</h2>
 <ul>
-<li>introduction to functions</li>
+<li>introduction to functions syntax</li>
 <li>data structures in R</li>
 <li>factors</li>
 <li>working with packages</li>
 </ul>
 </section>
-<section id="indexing-13.10.2026" class="level2">
-<h2 class="anchored" data-anchor-id="indexing-13.10.2026">3. Indexing (13.10.2026)</h2>
+<section id="indexing" class="level2">
+<h2 class="anchored" data-anchor-id="indexing">3. Indexing</h2>
 <ul>
 <li>indexing using base R</li>
 <li>indexing using <a href="https://dplyr.tidyverse.org/"><code>dplyr</code></a></li>
 <li>values vs.&nbsp;structures</li>
 </ul>
 </section>
-<section id="data-import-and-transformation-27.10.2026" class="level2">
-<h2 class="anchored" data-anchor-id="data-import-and-transformation-27.10.2026">4. Data Import and Transformation (27.10.2026)</h2>
+<section id="data-import-and-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="data-import-and-transformation">4. Data import and transformation</h2>
 <ul>
 <li>importing data into R</li>
-<li>data checking</li>
+<li>data cleaning</li>
 <li>pipes</li>
 <li>the <a href="https://dplyr.tidyverse.org/"><code>dplyr</code></a> package</li>
 </ul>
 </section>
-<section id="functions-10.11.2026" class="level2">
-<h2 class="anchored" data-anchor-id="functions-10.11.2026">5. Functions (10.11.2026)</h2>
+<section id="functions" class="level2">
+<h2 class="anchored" data-anchor-id="functions">5. Functions</h2>
 <ul>
 <li>the ifelse function</li>
 <li>loops</li>
@@ -219,17 +215,17 @@ ul.task-list li input[type="checkbox"] {
 <li>writing your own function</li>
 </ul>
 </section>
-<section id="introduction-to-data-visualisation-and-working-with-plots-in-r-24.11.2026" class="level2">
-<h2 class="anchored" data-anchor-id="introduction-to-data-visualisation-and-working-with-plots-in-r-24.11.2026">6. Introduction to Data Visualisation and Working with Plots in R (24.11.2026)</h2>
+<section id="introduction-to-data-visualisation-in-base-r-and-ggplot" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-to-data-visualisation-in-base-r-and-ggplot">6. Introduction to data visualisation in base R and ggplot</h2>
 <ul>
 <li>thinking about the purpose of creating a plot</li>
-<li>scatter plots, line plots, and bar charts</li>
+<li>scatter plots, line plots and bar charts</li>
 <li>basic visualisation in R</li>
 <li>introduction to visualisation using the <a href="https://ggplot2.tidyverse.org/"><code>ggplot2</code></a> package</li>
 </ul>
 </section>
-<section id="advanced-data-visualisation-08.12.2026" class="level2">
-<h2 class="anchored" data-anchor-id="advanced-data-visualisation-08.12.2026">7. Advanced Data Visualisation (08.12.2026)</h2>
+<section id="advanced-data-visualisation" class="level2">
+<h2 class="anchored" data-anchor-id="advanced-data-visualisation">7. Advanced data visualisation</h2>
 <ul>
 <li>box plots</li>
 <li>density plots</li>
@@ -237,28 +233,26 @@ ul.task-list li input[type="checkbox"] {
 <li>heat maps</li>
 </ul>
 </section>
-<section id="maps-3d-and-interactive-plots-05.01.2026" class="level2">
-<h2 class="anchored" data-anchor-id="maps-3d-and-interactive-plots-05.01.2026">8. Maps, 3D, and Interactive Plots (05.01.2026)</h2>
+<section id="maps-3d-and-interactive-plots" class="level2">
+<h2 class="anchored" data-anchor-id="maps-3d-and-interactive-plots">8. Maps, 3D, and interactive plots</h2>
 <ul>
 <li>spatial data in R</li>
-<li>point maps</li>
 <li>choropleth maps</li>
 <li>3D plots</li>
 <li>interactive plots</li>
 </ul>
 </section>
-<section id="data-types-and-descriptive-statistics-19.01.2027" class="level2">
-<h2 class="anchored" data-anchor-id="data-types-and-descriptive-statistics-19.01.2027">9. Data Types and Descriptive Statistics (19.01.2027)</h2>
+<section id="data-types-and-descriptive-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="data-types-and-descriptive-statistics">9. Data types and descriptive statistics</h2>
 <ul>
-<li>qualitative vs.&nbsp;quantitative data</li>
-<li>nominal, ordinal, interval, ratio, discrete, and continuous data</li>
+<li>qualitative vs.&nbsp;quantitative data and the statistics they require</li>
 <li>basics of descriptive statistics</li>
-<li>mean, median, mode</li>
+<li>frequency and pivot tables</li>
 <li>measures of variability</li>
 </ul>
 </section>
-<section id="introduction-to-inferential-statistics-02.02.2027" class="level2">
-<h2 class="anchored" data-anchor-id="introduction-to-inferential-statistics-02.02.2027">10. Introduction to Inferential Statistics (02.02.2027)</h2>
+<section id="introduction-to-inferential-statistics" class="level2">
+<h2 class="anchored" data-anchor-id="introduction-to-inferential-statistics">10. Introduction to inferential statistics</h2>
 <ul>
 <li>population and sample</li>
 <li>assessing data normality</li>
@@ -266,10 +260,9 @@ ul.task-list li input[type="checkbox"] {
 <li>t-tests</li>
 </ul>
 </section>
-<section id="categorical-data-analysis-correlation-and-regression-16.02.2027" class="level2">
-<h2 class="anchored" data-anchor-id="categorical-data-analysis-correlation-and-regression-16.02.2027">11. Categorical Data Analysis, Correlation, and Regression (16.02.2027)</h2>
+<section id="categorical-data-analysis-correlation-and-regression" class="level2">
+<h2 class="anchored" data-anchor-id="categorical-data-analysis-correlation-and-regression">11. Categorical data analysis, correlation and regression</h2>
 <ul>
-<li>contingency tables</li>
 <li>non-parametric tests</li>
 <li>chi-square test</li>
 <li>Pearson/Spearman correlation</li>
@@ -692,7 +685,7 @@ ul.task-list li input[type="checkbox"] {
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
     <a class="nav-link" href="https://www.quarto.org/">
-<p>Vytvořeno v RStudio pomocí Quarto.</p>
+<p>created in RStudio using Quarto.</p>
 </a>
   </li>  
 </ul>
@@ -700,7 +693,7 @@ ul.task-list li input[type="checkbox"] {
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item">
- Licencováno pod MIT a CC BY-SA-NC 4.0
+ Licensed under MIT and CC BY-SA-NC 4.0. Uploading the contents to AI is strictly prohibited.
   </li>  
 </ul>
     </div>

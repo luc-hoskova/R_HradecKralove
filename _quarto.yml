@@ -14,8 +14,6 @@ website:
         icon: book
         aria-label: textbook icon
     right:
-      - href: https://forms.office.com/e/c5CYh4LfQS
-        text: Zpětná vazba
       - href: mailto:lucie.hoskova@ruk.cuni.cz
         text: Contact
         icon: envelope-at
@@ -27,9 +25,9 @@ website:
   page-footer: 
     left: 
       - href: https://www.quarto.org/
-        text: "Vytvořeno v RStudio pomocí Quarto."
+        text: "created in RStudio using Quarto."
     center:
-      - text: "Licencováno pod MIT a CC BY-SA-NC 4.0"
+      - text: "Licensed under MIT and CC BY-SA-NC 4.0. Uploading the contents to AI is strictly prohibited."
     right: 
       - icon: info
         href: https://orcid.org/0009-0001-9695-2342 
@@ -40,7 +38,7 @@ format:
     theme: united
     css: styles.css
     toc: true
-    toc-title: Na stránce
+    toc-title: On the page
     link-external-newwindow: true
 editor: visual
 

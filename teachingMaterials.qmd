@@ -20,19 +20,3 @@ Materials will be published before each class.
   (Desktop)](https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads)
 - [cheat sheet](https://luc-hoskova.github.io/introR_CUNI/materialy/tahak_klavesy.pdf)
   of keyboard shortcuts for symbols needed when working with R
-- [overview of
-  functions](https://luc-hoskova.github.io/introR_CUNI/materialy/prehledFunkci.R)
-  used during the course
-
-## 1. Introductory Session (15.09.2026)
-
-- [Presentation](https://luc-hoskova.github.io/introR_CUNI/materialy/01_uvod/01_prezentace/01_prezentace.html#/title-slide)
-- Preparation
-  - the [R](https://cloud.r-project.org/) and
-    [RStudio](https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads)
-    programs downloaded, installed, and working
-- Materials for completing the homework assignment:
-  [promenne.RData](https://luc-hoskova.github.io/introR_CUNI/materialy/01_uvod/promenne.RData)
-- Additional exercises
-  - [instructions](https://luc-hoskova.github.io/introR_CUNI/materialy/01_uvod/01cviceniNavicZadani.R)
-  - [solutions](https://luc-hoskova.github.io/introR_CUNI/materialy/01_uvod/01cviceniNavicReseni.R)

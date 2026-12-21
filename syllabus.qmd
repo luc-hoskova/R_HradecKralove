@@ -2,36 +2,36 @@
 title: "Syllabus"
 ---
 
-## 1. Introductory Session (15.09.2026)
+## 1. Introductory session
 
 -   getting familiar with the [RStudio](https://posit.co/download/rstudio-desktop) IDE
 -   projects and script organisation
--   help
+-   help tab
 -   operators
 -   assigning values to variables
 -   data types in R
 
-## 2. Data Structures (29.09.2026)
+## 2. Data structures
 
--   introduction to functions
+-   introduction to functions syntax
 -   data structures in R
 -   factors
 -   working with packages
 
-## 3. Indexing (13.10.2026)
+## 3. Indexing
 
 -   indexing using base R
 -   indexing using [`dplyr`](https://dplyr.tidyverse.org/)
 -   values vs. structures
 
-## 4. Data Import and Transformation (27.10.2026)
+## 4. Data import and transformation 
 
 -   importing data into R
--   data checking
+-   data cleaning
 -   pipes
 -   the [`dplyr`](https://dplyr.tidyverse.org/) package
 
-## 5. Functions (10.11.2026)
+## 5. Functions
 
 -   the ifelse function
 -   loops
@@ -39,46 +39,43 @@ title: "Syllabus"
 -   the apply() function and the entire *apply* family of functions
 -   writing your own function
 
-## 6. Introduction to Data Visualisation and Working with Plots in R (24.11.2026)
+## 6. Introduction to data visualisation in base R and ggplot
 
 -   thinking about the purpose of creating a plot
--   scatter plots, line plots, and bar charts
+-   scatter plots, line plots and bar charts
 -   basic visualisation in R
 -   introduction to visualisation using the [`ggplot2`](https://ggplot2.tidyverse.org/) package
 
-## 7. Advanced Data Visualisation (08.12.2026)
+## 7. Advanced data visualisation
 
 -   box plots
 -   density plots
 -   violin plots
 -   heat maps
 
-## 8. Maps, 3D, and Interactive Plots (05.01.2026)
+## 8. Maps, 3D, and interactive plots 
 
 -   spatial data in R
--   point maps
 -   choropleth maps
 -   3D plots
 -   interactive plots
 
-## 9. Data Types and Descriptive Statistics (19.01.2027)
+## 9. Data types and descriptive statistics
 
--   qualitative vs. quantitative data
--   nominal, ordinal, interval, ratio, discrete, and continuous data
+-   qualitative vs. quantitative data and the statistics they require
 -   basics of descriptive statistics
--   mean, median, mode
+-   frequency and pivot tables
 -   measures of variability
 
-## 10. Introduction to Inferential Statistics (02.02.2027)
+## 10. Introduction to inferential statistics
 
 -   population and sample
 -   assessing data normality
 -   parametric tests
 -   t-tests
 
-## 11. Categorical Data Analysis, Correlation, and Regression (16.02.2027)
+## 11. Categorical data analysis, correlation and regression
 
--   contingency tables
 -   non-parametric tests
 -   chi-square test
 -   Pearson/Spearman correlation
