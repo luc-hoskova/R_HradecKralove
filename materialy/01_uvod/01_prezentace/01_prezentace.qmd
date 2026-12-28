@@ -1,6 +1,6 @@
 ---
-title: "Úvodní hodina"
-subtitle: "Zpracovávání výzkumných dat pomocí jazyka R"
+title: "Introductory session"
+subtitle: "Research data analysis with R"
 title-slide-attributes:
   data-background-color: rgb(233, 84, 32)
 format:
@@ -8,7 +8,7 @@ format:
     self-contained: true
     theme: default
     scrollable: true
-    footer: "[Zpracovávání výzkumných dat pomocí jazyka R](https://luc-hoskova.github.io/introR_CUNI/) | [Lucie Hošková](https://orcid.org/0009-0001-9695-2342)"
+    footer: "[Research data analysis with R](https://luc-hoskova.github.io/introR_CUNI/) | [Lucie Hošková](https://orcid.org/0009-0001-9695-2342)"
 engine: knitr
 filters:
   - webr
@@ -18,129 +18,116 @@ execute:
   cache: true
 ---
 
-## Program
+## Agenda
 
 ::: incremental
-- organizační a administrativní informace ke kurzu
-- seznámení se s prostředí IDE RStudio
-- datové typy v R
-- ukládání dat do proměnných
-- operátory
-- etiketa psaní kódu
+- course organization and administrative information
+- introduction to the RStudio IDE
+- data types in R
+- storing data in variables
+- R operators
+- coding etiquette
 - working directory
-- RProjekty, .RData
-- funkce v R a jejich syntax
+- R projects, .RData
 :::
 
-## O kurzu
+## About the course
 
-- kurz s cílem poskytnout účastníkům **solidní základy práce s R** za účelem následné práce s vědeckými daty
+- a course designed to provide participants with **a solid foundation in R** for subsequent work with research data
 
-- **zakončení mikrocerfikátem**: oficiální [certifikát uznávaný napříč EU](https://cczv.cuni.cz/CCZV-521.html) s jasně definovanými dovednostmi
+- targeted at pharmaceutical and medical data
 
-- pokračování: do budoucna jsou plánována **jednorázová školení na specifická pokročilá témata** o která bude zájem
+- follow-up: **one-off online training sessions on specific advanced topics** are planned for the future, depending on demand
 
-## O vyučujícím
+## About the instructor
 
 #### Mgr. Lucie Hošková
 
-- manažer repozitáře pro výzkumná data na UK
+- research data repository manager at Charles University
 
-- výuka R v rámci programu Charleston, Letní školy pro data stewardy, a akcí pod záštitou CpOS
+- teaching R as part of the Postdoctoral Hub, the Summer School for Data Stewards, and events organised by the Open Science Support Center
 
-- datová práce všeho druhu
+- all kinds of data work
 
-  - datová analýza pro Akademii Věd
+  - data analysis for the Czech Academy of Sciences
 
-  - konzultace pro dizertační, diplomové a bakalářské práce
+  - consultations for doctoral, master’s, and bachelor’s theses
 
-  - KPZ (kolega poslední záchrany)
+  - The Last Resort™
 
-- popularizačně naučné přednášky nejen o datové analýze
+## Course organisation
 
-## Organizace kurzu
+- **11 three-hour lessons**
+  - three chunks circa 50 minutes long
+  - classes every two weeks
+  - each lesson will include a short assignment
+- **3 thematic areas**
+  - data processing
+  - data visualisation
+  - data analysis
 
-- **11 lekcí po třech hodinách**
-  - bloky 3 x cca 50 minut
-  - výuka jednou za dva týdny, přes Vánoce pauza
-- **3 tématické okruhy**
-  - zpracovávání dat
-  - vizualizace dat
-  - analýza dat
+## Assignments? Seriously?
 
-## Hodnocení kurzu
-
-1.  **průběžné domácí úkoly**
-2.  **miniprojekt přes Vánoce**
-3.  **80% docházka**
-    - v případě nemoci/neschopnosti se účastnit prezenčně možnost připojení online, ale **prosím choďte pokud můžete**
-    - v případě absence či online výuky povinné odevzdání cvičení navíc pro danou hodinu
-    - je to vše o domluvě :\]
-
-## Úkoly? To vážně?
-
-Ano.
+Yes.
 
 ::: incremental
-- kontrola pro mě, jestli jste pochopili látku
-- R se nenaučíte jen poslechem, je potřeba ho aktivně používat
-- během tří hodin jednou za dva týdny není možné stihnout všechno; takto budete mít možnost řízeného samostudia
-- k úkolům vám vždy budu posílat zpětnou vazbu/opravu - nemusíte mi opravené úkoly znovu posílat, projdeme si to spolu na hodině
-- **v případě nezaslání domácího úkolu k dané hodině budu počítat s jeho zpětným zasláním a taktéž zasláním vypracovaných jinak dobrovolných úloh navíc**
-- soubory mi prosím pokud možno posílejte s vaším jménem v názvu, ať vím co komu patří
+- a way for me to check whether you have understood the material
+- you cannot learn R just by listening to a lesson; you need to use it actively
+- it is not possible to cover everything in three hours every two weeks; this gives you an opportunity for guided self-study
+- I will send feedback/corrections for assignments submitted on time. You do not need to send the corrected assignments back to me; we will go through them together in class
+- **if you do not submit the homework for a given lesson, I will expect you to submit it later, along with the completed exercises that are otherwise optional**
+- if possible, please include your name in the filenames you send me, so I know who they belong to
 :::
 
-## Průběh hodin
+## Lesson structure
 
-1.  úvodní opakování z předchozí hodiny
+1.  a brief review of the previous lesson
 
-2.  výklad nové látky
+2.  covering the new lesson materials
 
-    - kombinace prezentace, code-along a samostatné práce
+    - a combination of presentation and code-along
 
-3.  cvičení z probrané látky
+3.  independent exercises
 
-    - kombinace nové látky a znalostí z předchozích hodin
+    - a combination of the new material and knowledge from previous lessons
 
-4.  řešení "chuťovek" z minulých hodin a z dotazů
+4.  homework assignment
 
-5.  zadání domácího úkolu
+## Working with course materials
 
-## Práce s materiály
+- Before each lesson (by Wednesday morning of that week at the latest), **the presentation for that lesson and all data files you need to download will be available in the course materials.**
 
-- Před každou hodinou (maximálně pondělí dopoledne daného týdne) bude **do výukových materiálů nahrána prezentace k dané lekci, stejně tak veškerá potřebná data co je třeba si stáhnout.**
+  - If you need to download any data for the lesson, please do so and **save them in a dedicated folder** on your computer.
 
-  - Pokud bude potřeba abyste si pro práci v hodině nějaká data stáhli, učiňte tak prosím a **uložte si je do dedikované složky** na vašem počítači.
+- I recommend **keeping the presentation open during the lesson** so you can refer to it and copy code.
 
-- Doporučuji **mít prezentaci během hodiny otevřenou** pro nahlížení a kopírování kódu.
+  - If you want to take handwritten notes, press "e" and then print the screen to export the presentation slides as a PDF.
 
-  - Pokud si chcete psát ruční poznámky, zmáčknutí "e" a poté tisk obrazovky vám umožní vytisknout si snímky prezentace v PDF.
+- At the end of the presentation after the homework assignment you will find the section **Additional tips for self-study**. Here you will find "tips and tricks" regarding the lesson, in other wordss: what I think you should really know but there simply is not enough time to cover everything in person.
 
-- Součástí prezentace je taktéž sekce **Tipy navíc pro samostudium**, která je umístěna za zadáním domácího úkolu. Tyto tipy jsou místo, kde budete mít vloženy zajímavé a užitečné funkce a doporučení, které se ovšem již časově nevešly do hodiny a nebyly absolutně nutné k pochopení následujících částí.
+  - **I expect you to go through this section as part of your self-study; you will be expected to know this material by the next lesson and without going through them the assignment might be a rather tricky affair.**
 
-  - **Počítám s tím, že si tuto sekci projdete v rámci samostudia; ve cvičeních navíc se od vás bude očekávat jejich znalost.**
+## Exercises and consultations
 
-## Cvičení a konzultace
+1.  Each lesson will include **additional exercises for you to do at home**. These will combine the material covered in the lesson with some extra tricky questions that may require you to do some searching and self-study. They are optional and solutions will be provided, but you are welcome to send me your answers for checking / feedback.
 
-1.  U každé hodiny budou **cvičení na doma navíc**. Bude se jednat o směs již probrané látky a problémů na zapřemýšlení. Jsou nepovinné - budete k nim mít i řešení, ale klidně mi je můžete poslat pro kontrolu / zpětnou vazbu.
+2.  In the top menu of the course website, you will find a link to the **consultation booking page**. If you need to discuss anything, whether course content or help with R, you can either email me or book a time directly there. General R consultations are also available; if you know colleagues who might find them useful, feel free to share the link.
 
-2.  V horním menu stránek kurzu naleznete odkaz na **rezervační stránku konzultací**. Pokud něco budete potřebovat probrat, ať již obsah kurzu či pomoc s R, můžete mi bud´ napsat a nebo si zde přímo rezervovat termín. Součástí jsou i všeobecné R konzultace, pokud víte, že by je vaši kolegové využili, klidně odkaz předejte.
+3.  If there is sufficient interest and participation, we can arrange occasional online code-along sessions.
 
-3.  V případě zájmu a dostatečné účasti je možné se domluvit na nepravidelných večerních code-along online sezení.
+## The R programming language
 
-## Programovací jazyk R
+An **open-source** programming language designed for statistical analysis and data visualisation.
 
-**Open source** programovací jazyk určený ke statistické analýze a datové vizualizaci.
+- currently one of the **standards for data analysis in the scientific community**
 
-- v současnosti jeden ze **standardů pro datovou analýzu ve vědecké sféře**
+- actively used, developed, and maintained by the **global community**
 
-- aktivně využívaný, spravovaný a uržovaný **globální vědeckou komunitou**
+  - running since 1993
 
-  - dlouhá historie: spuštěn v roce 1993
+- a vast number of specialised extensions (packages)
 
-- nepřeberné množství specializovaných rozšíření
-
-## R vs RStudio
+## R vs. RStudio
 
 ::::: columns
 ::: {.column width="50%"}
@@ -154,55 +141,55 @@ RStudio
 
 ![](images/clipboard-596025863.png)
 
-- IDE - vývojářské prostředí
+- IDE - integrated development environment
 
-- usnadňuje práci s R
+- makes working with R easier
 :::
 :::::
 
 ## RStudio
 
-![](images/clipboard-516070855.png)
+![](images/clipboard-3135150688.png){fig-align="center"}
 
 ------------------------------------------------------------------------
 
-**Skript:** místo pro psaní kódu
+**Script:** a place to write code
 
-**Konzole:** samotné R, místo výpočtů a zobrazování výsledků či chybových hlášek
+**Console:** R itself; the place where calculations are performed and results or error messages are displayed
 
-**Terminal:** psaní přímo do příkazové řádky
+**Terminal:** entering commands directly on the command line
 
-**Globální prostředí:** přehled uložených proměných
+**Global Environment:** an overview of stored variables
 
-**History:** historie spuštěného kódu
+**History:** a history of executed code
 
-**Files:** soubory v daném adresáři se kterými R může pracovat
+**Files:** files in the current directory that R can work with
 
-**Plots:** místo pro zobrazování grafů
+**Plots:** the place where plots are displayed
 
-**Packages:** plug-iny pro R
+**Packages:** extensions for R
 
-**Help:** nápověda
+**Help:** documentation and help
 
 ------------------------------------------------------------------------
 
-### Jak spustit kód?
+### How do I run code?
 
-- **Konzole**: stisknutím Enter
+- **Console**: press Enter
 
-- **Skript**:
+- **Script**:
 
-  - jeden řádek: kliknu si do řádku a poté Ctrl + Enter (u Mac Option + Enter)
+  - one line: click in the line and then press Ctrl + Enter (Option + Enter on Mac)
 
-  - více řádků: myší si vyberu všechny řádky co chci spouštět a poté Ctrl + Enter (u Mac Option + Enter)
+  - multiple lines: select all the lines you want to run with the mouse and then press Ctrl + Enter (Option + Enter on Mac)
 
-  - alternativa: je možné místo Ctrů + Enter spustit kód ve skriptu příkazem **`Run`**
+  - alternative: instead of Ctrl + Enter, you can run code in the script using the **`Run`** command
 
     ![](images/clipboard-425036311.png)
 
 ------------------------------------------------------------------------
 
-## Datové typy v R
+## Data types in R
 
 :::::: columns
 ::: {.column width="33%"}
@@ -225,29 +212,29 @@ RStudio
 ### Character
 
 - "Hello world!"
-- "žluťoučký"
+- "yellow#1"
 - "532"
-- 'kolo'
+- 'bike'
 :::
 
 ::: {.column width="33%"}
 ### Logical
 
-- taktéž popisovány jako boolean
+- also referred to as Boolean
 
-- TRUE
+- `TRUE`
 
-- FALSE
+- `FALSE`
 :::
 ::::::
 
 ------------------------------------------------------------------------
 
-### Další typy se kterými se můžete setkat
+### Other types you may encounter
 
 ::::: columns
 ::: {.column width="50%"}
-NA
+`NA`
 
 ```{r}
 vektor <- 1:4
@@ -262,14 +249,14 @@ as.complex(5.75 * sqrt(65))
 :::
 
 ::: {.column width="50%"}
-NULL
+`NULL`
 
 ```{r}
 radaCisel <- c(1, 2, NULL, 4)
 radaCisel
 ```
 
-NaN
+`NaN`
 
 ```{r}
 0 / 0
@@ -277,97 +264,88 @@ NaN
 :::
 :::::
 
-- Přestože s komplexním číslem můžeme provádět aritmetické operace, R jej nebere jako numeric hodnotu!
+- Although we can perform arithmetic operations with a complex number, R does not treat it as a numeric value!
 
-- NaN je naopak bráno jako numeric hodnota
+- `NaN`, on the other hand, is treated as a numeric value
 
-## Ukládání proměnných
+## Storing variables
 
-R umožňuje uložit si informace pomocí proměnných.
+R allows you to store information in variables.
 
-Místo toho, abyste poté museli informaci znovu definovat, tak si můžete zavolat proměnnou.
+Instead of having to define the information again later, you can simply call the variable.
 
-Hodnota se uloží pomocí následujícího postupu:
+A value is stored using the following syntax:
 
-**název proměnné \<- hodnota**
+**`variableName <- value`**
 
-Názvy proměnných jsou vždy bez uvozovek - nejedná se o text, ale o jméno specifického objektu.
+
+Variable names are never enclosed in quotation marks: they are not text, but the names of specific objects.
 
 ```{r}
-mnozstviZkumavek <- 85554343
-mnozstviKadinek <- 981100009
+sampleAmount <- 85554343
+patientsAmount <- 981100009
 
-mnozstviZkumavek + mnozstviKadinek
+sampleAmount + patientsAmount
 ```
 
 ::: callout-caution
-## Název se nerovná charakter hodnotě
+## If you do not see it in the global environment, it does not exist
 
-Uložené proměnné jsou vždy vypsané v globálním prostředí.
+All the saved variables **can be found by name in the Global Environment tab**.
 
-![](images/clipboard-2478750768.png)
+You can also print out ther list using the `objects()` or `ls()` functions.
 :::
 
 ------------------------------------------------------------------------
 
-### Zakázané způsoby pojmenovávání proměnných
+### Invalid ways of naming variables
 
-- mezera mezi slovy
-
-  ``` r
-  pet aut <- 5
-  ```
-
-- začínat symbolem
+- spaces between words
 
   ``` r
-  <6>4aut <- 5
+  five cars <- 5
   ```
 
-- začínat číslicí
+- starting with a symbol
 
   ``` r
-  5aut <- 5
+  <6>4cars <- 5
   ```
 
-  **Pozor na diakritiku!**
+- starting with a digit
+
+  ``` r
+  5cars <- 5
+  ```
+
+  **Be careful with diacritics!**
 
   ![](images/clipboard-902657775.png)
 
 ------------------------------------------------------------------------
 
-**Jaké proměnné mám uložené v globálním prostředí?**
+**Can values be overwritten?**
 
-**Seznam proměnných**, které jsou v R uložené a se kterými můžete pracovat, **naleznete v poli Environment** v pravém horním rohu.
-
-Můžete také ale využít funkce `objects()`. Ta do konzole vypíše názvy všech uložených hodnot.
-
-Totožný výsledek získáte i pomocí funkce `ls().`
-
-------------------------------------------------------------------------
-
-**Je možné přepsat hodnoty?**
-
-Ano, pokud uděláte chybu v zápise či potřebujete změnit specifickou proměnnou či její část, není třeba ji mazat - stačí ji přepsat.
+Yes. If you make a typing mistake or need to change a specific variable or part of it, you do not need to delete it; simply overwrite it.
 
 ```{webr}
-promennaSpatne <- "4"
-promennaSpatne + 5
+wrongVariable <- "4"
+wrongVariable + 5
 ```
 
-**Co když chci hodnotu ale i tak smazat?**
+**What if I want to delete a value after all?**
 
-Funkce `rm()` umožňuje mazat uložené proměnné z globálního prostředí.
+The `rm()` function allows you to delete stored variables from the global environment.
 
-- `rm()` - smaže VŠE
+- `rm()` - deletes EVERYTHING
 
-- `rm(název proměnné)` - smaže specifickou proměnnou
+- `rm(variable_name)` - deletes a specific variable
 
 ------------------------------------------------------------------------
 
-## Procvičení
+## Practice
 
-Ulož do proměnné x číslo, do y text a do z boolean a následně je zobraz.
+Store a number in variable x, text in y, and a Boolean value in z, then display them.
 
 ```{webr}
 #| exercise: ex_1
@@ -376,10 +354,10 @@ y
 z
 
 x
-y; z #strednik oddeluje prikazy
+y; z #a semicolon separates commands
 ```
 
-Jaký bude výsledek následujícího kódu?
+What will the following code return?
 
 ```{webr}
 #| exercise: ex_2
@@ -388,59 +366,59 @@ b <- 6
 a + b
 ```
 
-Jaký bude výsledek následujícího kódu?
+What will the following code return?
 
 ```{webr}
 #| exercise: ex_3
-text <- ahoj!
+text <- hi!
 text
 ```
 
-## Operátory
+## Operators
 
-### Matematické operátory
+### Mathematical operators
 
-\+ - sčítání a odčítání
+\+ - addition and subtraction
 
 ```{r}
 5 + 7
 8 - 2
 ```
 
-**\*** násobení
+**\*** multiplication
 
 ```{r}
 10 * 7
 ```
 
-**/** dělení
+**/** division
 
 ```{r}
 10 / 5
 ```
 
-**%%** zbytek po dělení
+**%%** modulo (remainder after division)
 
 ```{r}
 10 %% 7
 10 %% 5
 ```
 
-**%/%** dělení bez zbytku
+**%/%** whole number division
 
 ```{r}
 10 %/% 7
 10 %/% 5
 ```
 
-**\*\*** nebo **\^** umocnění
+**\*\*** or **\^** exponentiation to the power of two
 
 ```{r}
 5 ^ 2
 5 ** 2
 ```
 
-**\<= \>=** menší/větší nebo rovno
+**\<= \>=** less than / greater than or equal to
 
 ```{r}
 8 >= 8
@@ -449,35 +427,35 @@ text
 
 ------------------------------------------------------------------------
 
-### Logické operátory
+### Logical operators
 
-Logické operátory lze použít při výběru (vyber x NEBO y, x A y) či spojování podmínek, ale také umí vracet boolean hodnoty.
+Logical operators can be used for selection (choose x OR y, x AND y) or to combine conditions; they can also return Boolean values.
 
-**&** a, taktéž, zároveň
+**&** AND, also, at the same time
 
 ```{r}
-#zkontroluj, jestli plati oba vyrazy
+#check whether both expressions are true
 34 > 44 & 56 > 8
 34 < 44 & 56 > 8
 ```
 
-**\|** nebo
+**\|** OR
 
 ```{r}
-#jsou hodnoty v z nizsi nez 7 nebo vyssi nez 25
+#are the values in z less than 7 or greater than 25
 z <- c(13, 87, 2, 23)
 (z < 7) | (z > 25)
 ```
 
-**%in%** je v, nachází se v
+**%in%** is in, is contained in
 
 ```{r}
-hodnoty <- c(12, 87, 55, 1098)
-55 %in% hodnoty
-345 %in% hodnoty
+values <- c(12, 87, 55, 1098)
+55 %in% values
+345 %in% values
 ```
 
-**==** je přesně
+**==** is exactly equal to
 
 ```{r}
 x <- 5
@@ -485,7 +463,7 @@ x == 6
 x == 5
 ```
 
-**!** není, not, negace
+**!** NOT, negation
 
 ```{r}
 !TRUE
@@ -494,42 +472,42 @@ x <- 3
 ```
 
 ::: callout-important
-## Hierarchie operátorů
+## Operator precedence
 
-Stejně jako násobení má přednost před sčítáním, tak i logické operátory mají svoji hierarchii.
+Just as multiplication takes precedence over addition, logical operators also have an order of precedence.
 
-**Operátor ! má vždy přednost před &, který má zase přednost před \| .**
+**The ! operator always takes precedence over &, which in turn takes precedence over \|.**
 :::
 
 ------------------------------------------------------------------------
 
 ![](images/transform-logical.png){fig-align="center" width="1045"}
 
-## Procvičení
+## Practice
 
-Jaký zbytek nám zbyde po vydělení násobku devíti a desíti číslem čtyři?
+What remainder do we get when a multiple of nine and ten is divided by four?
 
 ```{webr}
 #| exercise: ex_1
 ```
 
-Jaký bude výsledek tohoto výpočtu?
+What will the result of this calculation be?
 
 ```{webr}
 #| exercise: ex_2
 6 ^ 2 - 3 * 5
 ```
 
-Na dopravní hřiště mohou pouze děti ve věku 15 a více, mladší pouze s povolením rodičů. Může toto dítě na hřiště?
+Only children aged 15 and over may use the traffic park; younger children may enter only with parental permission. Can this child use the park?
 
 ```{webr}
 #| exercise: ex_3
-vek <- 13
-povoleni <- FALSE
+age <- 13
+permission <- FALSE
 ```
 
-Frantovi je 53 let. Chce si koupit jízdenku, u které je možnost slevy pro seniory od 65 let, pro děti a studenty až do 26 let včetně.\
-Ověř, zda má Franta na tuto slevu nárok.
+Frank is 53 years old. He wants to buy a bus ticket that offers a discount to seniors aged 65 and over, and to children and students up to and including age 26.\
+Check whether Frank is eligible for this discount.
 
 ```{webr-r}
 
@@ -537,11 +515,11 @@ Ověř, zda má Franta na tuto slevu nárok.
 
 ------------------------------------------------------------------------
 
-## Samostatné cvičení
+## Independent exercise
 
-Uzavírají se známky na konci semestru. Zápočet dostanou pouze ti, kteří mají dosavadní hodnocení na lepším stupni než 5 a v posledním testu získali jiný počet než nula bodů. Pokud tyto podmínky nesplňují, tak zápočet mohou dostat i tehdy pokud vypracovali seminární práci navíc a v písemce měli alespoň 50 bodů.\
-Julie má dosavadní hodnocení sice na 5, ani písemka se jí nepovedla a měla pouze 17 bodů. Napsala ale velmi povedenou semestrální práci na téma kyberbezpečnosti ve Vietnamu.\
-Dostane Julie zápočet?
+Grades are being finalised at the end of the semester. Only students whose current grade is better than 5 and who scored more than zero points on the final test will receive course credit. If they do not meet these conditions, they can still receive credit if they completed an additional term paper and scored at least 50 points on the written exam.\
+Julie currently has a grade of 5, and her written exam did not go well either: she scored only 17 points. However, she wrote an excellent term paper on cybersecurity in Vietnam.\
+Will Julie receive course credit?
 
 ```{r}
 #| echo: false
@@ -554,37 +532,37 @@ countdown::countdown(minutes = 10,
 
 ------------------------------------------------------------------------
 
-### Řešení
+### Solution
 
-Dostane Julie zápočet?
+Will Julie receive course credit?
 
 ::: fragment
-Pro jednodušší práci s nimi si uložíme hodnoty do proměnných.
+To make them easier to work with, we will store the values in variables.
 
 ```{r}
-znamka <- 5
-pocetBodu <- 17
-semestralka <- TRUE
+grade <- 5
+points <- 17
+essay <- TRUE
 ```
 :::
 
 ::: fragment
-Hodnoty si dosadíme do výpočtu. Pozor na formulaci zadání!
+We create a calculation that finds out if those variables fullfill the se conditions. **Pay attention to how the task is worded!**
 
 ```{r}
-znamka < 5 & pocetBodu != 0 | semestralka == TRUE & pocetBodu >= 50
+grade < 5 & points != 0 | essay == TRUE & points >= 50
 ```
 :::
 
 ::: fragment
-Julie zápočet nedostane.
+Julie will not receive course credit.
 :::
 
 ------------------------------------------------------------------------
 
-## Etiketa psaní kódu
+## Coding etiquette
 
-**R je case sensitive!**
+**R is case sensitive!**
 
 ```{r}
 identical("data", "Data")
@@ -592,15 +570,15 @@ identical("data", "Data")
 
 ::::: columns
 ::: {.column width="50%"}
-Používejte co chcete ale buďte konzistentní.
+**Use whichever style you like, but be consistent.**
 
-Který styl se vám používá nejsnadněji? U kterého děláte nejvíc chyb?
+Which style is easiest for you to use? With which one do you make the least amount of mistakes?
 
-Jaké jsou zvysklosti ve vašem oboru/laboratoři?
+What are the conventions in your field?
 :::
 
 ::: {.column width="50%"}
-**Možné styly zápisu:**
+**Possible naming styles:**
 
 - camelCase
 
@@ -610,7 +588,7 @@ Jaké jsou zvysklosti ve vašem oboru/laboratoři?
 
 - kebab-dash
 
-- a jiné
+- and others
 :::
 :::::
 
@@ -620,120 +598,122 @@ Jaké jsou zvysklosti ve vašem oboru/laboratoři?
 
 ------------------------------------------------------------------------
 
-### Poznámky
+### Comments
 
-\# vše co je za hash symbolem počítač ignoruje
+**\# computer ignores everything after the hash symbol**
 
 ```{r}
 2 + 1 + 3
 2 + 1 # + 3
 ```
 
-**Ctrl + Shift + C** po výběru více linek kódu je všechny přemění na komentář.
+After selecting multiple lines of code, **Ctrl + Shift + C** turns them all into comments.
 
-Pište si poznámky, ale zase to **nepřežeňte** - není to román.
+Write comments, but **do not overdo it** - this is not a novel.
 
 ```{r}
-#VYPOCET PRUMERNE VYSKY 
-#nahodny vyber peti reprezentantu z kazde tridy
-ctvrtaTrida <- c(154, 155, 143, 156)
-pataTrida <- c(171, 158, 162, 144)
-mean(c(ctvrtaTrida, pataTrida)) #prumerna vyska obou trid v cm
+#CALCULATE AVERAGE HEIGHT 
+#random sample of representatives from each class
+fourthGrade <- c(154, 155, 143, 156)
+sixthGrade <- c(171, 158, 162, 144)
+mean(c(fourthGrade, sixthGrade)) #average height of both classes in cm
 ```
 
 ------------------------------------------------------------------------
 
-Máme skript, pomocí kterého můžeme pracovat s daty, a který je dostatečně popsaný abychom ho mohli zaslat kolegům/sami pochopili, když se na něj podíváme později. **Skripty v R se ukládají jako soubor s koncovkou .R.**
+We have a script that allows us to work with data and is documented well enough for us to send it to colleagues or understand it ourselves when we look at it later. **R scripts are saved as files with the .R extension.**
 
-Co když bychom si do R ale chtěli nahrát specifický dataset, který máme uložený v nějaké složce[^1]? Když si otevřeme nějaký skript, tak R vždy automaticky otevře a používá nejzákladnější složku v počítači (ve Windows `Dokumenty`).
+But what if we want to load a specific dataset into R that is stored in a folder[^1]? When we open a script, R automatically opens and uses the computer’s default folder (on Windows, `Documents`).
 
-[^1]: optimálně ne ve Stažené soubory ;)
+[^1]: preferably not in Downloads ;)
 
 ![](images/clipboard-3376177032.png){fig-align="center"}
 
 ## Working directory
 
-Pokud chcete v skriptu načíst datasety a pak s nimi pracovat, **je potřeba mít určené, z jaké složky má R datasety tahat - v jakém prostředí se R pohybuje**.
+If you want to load datasets in a script and work with them, **you need to specify which folder R should load the datasets from - aka the directory in which R operates**.
 
-Nastavení je možné buď skrz `Session > Set working directory` a nebo skrz `setwd()` funkci.
-
-::: callout-caution
-Pozor, při použití `setwd()` funkce je **třeba nadefinovat přesně cestu v počítači (absolutní cestu)** jak se má R ke složce dostat!
-:::
-
-V jaké složce se nyní pohybujete lze zjistit pomocí funkce `getwd()`.
+To find out which directory you are currently working in use the `getwd()` function.
 
 ```{r}
-getwd() #ukazka abolutni cesty
+getwd() #example of an absolute path - remember this!
 ```
 
-Nastavení pracovního adresáře ovlivňuje i další funkcionality R. Například, **při ukládání skriptů se automaticky vybere** jako možnost uložení právě složka pracovního adresáře.
+You can set up or change your working directory by using `Session > Set working directory` or the `setwd()` function.
+
+::: callout-caution
+When using the `setwd()` function, **you must specify the exact path on your computer (an absolute path)** so R knows how to access the folder!
+:::
+
+The working directory setting also affects other R functionality. For example, **when saving scripts, the working directory is automatically selected** as the default save location.
 
 ------------------------------------------------------------------------
 
-#### Absolutní vs. relativní cesta
+#### Absolute vs. relative paths
 
-##### absolutní cesta:
+##### Absolute path:
 
-`"C:/Users/Jana/Desktop/vyzkum/M433/data/pribice.csv"`
+`"C:/Users/Jana/Desktop/research/M433/data/pribice.csv"`
 
-##### relativní cesta při nastaveném working directory v M433:
+##### Relative path when the working directory is set to M433:
 
 `"./data/pribice.csv"`
 
-Relativní cesta odkazuje na **soubor uvnitř specifického pracovního adresáře**, nikoliv přímo na místo v počítači jako absolutní cesta.
+A relative path points to the **content inside a specific working directory**, rather than directly to a location on the computer as an absolute path does.
 
-Doporučuji absolutní cestu když už používat, tak pouze při nastavování `setwd()`. Sice lze teoreticky nahrávat soubory a provádět jiné akce uvnitř pracovního adresáře i pomocí absolutní cesty, ale **jakmile by se například složka ve které se pracuje kamkoliv posunula, tak by absolutní cesta přestala fungovat.**
+I recommend using absolute paths only when setting `setwd()` for your personal analysis that you will not be sharing with anyone. Although you can technically load files and perform other actions within the working directory using absolute paths, **the absolute path will stop working if, for example, the folder you are working in is moved.**
 
-## RProjekty
+## R Projects
 
-Co kdybychom chtěli, aby se nám všechny naše skripty a jejich výsledky automaticky ukládaly do a tahaly rovnou z **jednoho specifického adresáře** bez potřeby ho při každém otevření RStudia nastavovat, a který bychom navíc mohli jednoduše vzít a přesunout či ho někomu zazipovaný poslat?
+What if we wanted all our scripts and their outputs to be automatically saved to and loaded directly from **one specific directory**, without having to set it every time we open RStudio - and which we could easily move or send to someone as a ZIP file?
 
-Toho můžete docílit pomocí vytvoření **RProjektu**.
+You can achieve this by creating an **R Project**.
 
 ::: callout-note
-## Postup k vytvoření projektu
+## How to create a project
 
-`File > New Project > bud' existující složka a nebo vytvoření nové`
+`File > New Project > either an existing directory or create a new one`
 :::
 
-RProjekt vytvoří "izolované" prostředí, kdy všechny vaše soubory uvnitř tohoto adresáře budou svázané dohromady, budou se vám **automaticky znovu nahrávat uložené proměnné** bez nutnosti opakovaného spouštění kódu, a hlavně k nim vždy bude **relativní, nikoliv absolutní cesta** = celý projekt si můžete přesouvat mezi složkami či počítači bez potřeby nastavování working directory.
+An R Project creates an "isolated" environment in which all files inside the directory are linked together. If set up, **saved variables will automatically be reloaded** without having to rerun the code, and, most importantly, paths will always be **relative rather than absolute**. This means you can move the entire project between folders or computers without having to reset the working directory.
 
 ::: callout-important
-## RProjekty mají implicitně nastavený adresář
+## R Projects have implicitly set working directory
 
-Tím, že si vytvoříte RProjekt, tak si vytváříte novou složku/nastavujete složku, do které se vám budou ukládat veškeré vznikající skripty a RData soubory. **Nemusíte tak již adresář nastavovat pomocí `setwd()`!**
+By creating an R Project, you create a new folder or designate an existing one where all new scripts and RData files will be saved. **You no longer need to set the directory using `setwd()`!**
 :::
 
-## Nahrávání uložených proměnných
+## Loading saved variables
 
-V základním nastavení RProjekty **umožňují ukládání a následné nahrávání proměnných, které jsme si vytvořili, zpět do globálního prostředí**. Není proto potřeba při každém otevření projektu v RStudiu celý skript projíždět znovu a všechno znovu nahrávat. Je ovšem možné si uložit vybranné proměnné i ručně.
+R projects **allow you to save variables you have created and subsequently load them back into the global environment**. This means you do not need to rerun the entire script and reload everything each time you open the project in RStudio.
 
-```{r}
-typVozidla <- "automobil"
-pocetVozidel <- 6
-jmenoModelu <- "škoda octavia"
-save(typVozidla, pocetVozidel, jmenoModelu, file = "vozidla.RData")
-```
-
-**Objekt RData v sobě obsahuje informace o jednotlivých proměnných.** Do globálního prostředí se nahrají funcí `load()`.
+You can also save selected variables manually.
 
 ```{r}
-load("vozidla.RData")
+vehicleType <- "automobil"
+vehicleNumber <- 6
+modelName <- "škoda octavia"
+save(vehicleType, vehicleNumber, modelName, file = "vehicles.RData")
 ```
 
-Můžete svým kolegům tak například poslat již vyčištěná a připravená data, bez toho aby si sami museli nahrávat původní tabulku a provádět na ní veškeré kontroly.
+**An RData object contains information about individual variables.** They can be loaded into the global environment using the `load()` function.
 
-## Domácí práce
+```{r}
+load("vehicles.RData")
+```
 
-1.  Vytvořte RProjekt. Nahrajte do globálního prostředí proměnné z `promenne.RData`. Pomocí nich zjistěte, kolik zaměstnanců lze z rozpočtu platit po uvedenou dobu měsíců
+For example, you can send your colleagues data that has already been cleaned and prepared, so they do not have to load the original table and perform all the checks themselves.
 
-    plat = jaký je plat jednoho zaměstnance za jeden měsíc\
-    pocetMesicu = kolik měsíců je potřeba všechny zaměstnance platit\
-    rozpocet = jaký finanční rozpočet máte na dobu pocetMesicu k dispozici
+## Homework
 
-2.  Studentstvo může získat stipendium za následujících dvou situací: mají průměr známek menší než 1.8 a zároveň absolvovali alespoň 80 % docházky, a nebo pokud mají potřebný průměr a reprezentují školu na soutěžích.\
-    Saša má průměr 1.7, zameškáno 3 hodin z 10 a pravidelně vyhrává biologickou olympiádu.\
-    Zjisti, zda má Saša právo na stipendium.
+1.  Create an R Project. Load the variables from `variables.RData` into the global environment. Use them to find out how many employees can be paid from the budget for the specified number of months
 
-3.  Zazipovanou složku RProjektu se skriptem a RData souborem zašlete nejpozději do pátku před příští hodinou na [lucie.hoskova\@ruk.cuni.cz](mailto:lucie.hoskova@ruk.cuni.cz)
+    `wage` = the monthly salary of one employee in CZK\
+    `months` = the number of months for which all employees need to be paid\
+    `budget` = the financial budget available for the period of `months`
+
+2.  Students can receive a scholarship in either of the following two situations: they have a grade average below 1.8 and have attended at least 80 % of classes, or they have the required average and represent the university in competitions.\
+    Saša has a grade average of 1.7, has missed 3 out of 10 hours, and regularly wins the Biology Olympiad.\
+    Find out whether Saša is eligible for the scholarship.
+
+3.  Please send the zipped R Project folder containing the script and RData file by Monday before the next lesson to [lucie.hoskova\@ruk.cuni.cz](mailto:lucie.hoskova@ruk.cuni.cz)

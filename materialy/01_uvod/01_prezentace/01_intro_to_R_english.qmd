@@ -1,0 +1,722 @@
+---
+title: "Introductory session"
+subtitle: "Research data analysis with R"
+title-slide-attributes:
+  data-background-color: rgb(233, 84, 32)
+format:
+  revealjs:
+    self-contained: true
+    theme: default
+    scrollable: true
+    footer: "[Research data analysis with R](https://luc-hoskova.github.io/introR_CUNI/) | [Lucie Hošková](https://orcid.org/0009-0001-9695-2342)"
+engine: knitr
+filters:
+  - webr
+execute:
+  echo: true
+  warning: false
+  cache: true
+---
+
+## Agenda
+
+::: incremental
+- course organization and administrative information
+- introduction to the RStudio IDE
+- data types in R
+- storing data in variables
+- R operators
+- coding etiquette
+- working directory
+- R projects, .RData
+:::
+
+## About the course
+
+- a course designed to provide participants with **a solid foundation in R** for subsequent work with research data
+
+- targeted at pharmaceutical and medical data
+
+- follow-up: **one-off online training sessions on specific advanced topics** are planned for the future, depending on demand
+
+## About the instructor
+
+#### Mgr. Lucie Hošková
+
+- research data repository Manager at Charles University
+
+- teaching R as part of the Postdoctoral Hub, the Summer School for Data Stewards, and events organised by the Open Science Support Center
+
+- all kinds of data work
+
+  - data analysis for the Czech Academy of Sciences
+
+  - consultations for doctoral, master’s, and bachelor’s theses
+
+  - The Last Resort™
+
+- public outreach and educational talks, not only about data analysis
+
+## Course organisation
+
+- **11 three-hour lessons**
+  - three chunks circa 50 minutes long
+  - classes every two weeks
+  - each lesson will include a short assignment
+- **3 thematic areas**
+  - data processing
+  - data visualisation
+  - data analysis
+
+## Assignments? Seriously?
+
+Yes.
+
+::: incremental
+- a way for me to check whether you have understood the material
+- you cannot learn R just by listening to a lesson; you need to use it actively
+- it is not possible to cover everything in three hours every two weeks; this gives you an opportunity for guided self-study
+- I will send feedback/corrections for assignments submitted on time. You do not need to send the corrected assignments back to me; we will go through them together in class
+- **if you do not submit the homework for a given lesson, I will expect you to submit it later, along with the completed exercises that are otherwise optional**
+- if possible, please include your name in the filenames you send me, so I know who they belong to
+:::
+
+## Lesson structure
+
+1.  a brief review of the previous lesson
+
+2.  covering the new lesson materials
+
+    - a combination of presentation and code-along
+
+3.  independent exercises
+
+    - a combination of the new material and knowledge from previous lessons
+
+4.  homework assignment
+
+## Working with course materials
+
+- Before each lesson (by Monday morning of that week at the latest), **the presentation for that lesson and all data files you need to download will be available in the course materials.**
+
+  - If you need to download any data for the lesson, please do so and **save them in a dedicated folder** on your computer.
+
+- I recommend **keeping the presentation open during the lesson** so you can refer to it and copy code.
+
+  - If you want to take handwritten notes, press "e" and then print the screen to export the presentation slides as a PDF.
+
+- At the end of the presentation after the homework assignment you will find the section **Additional tips for self-study**. Here you will find "tips and tricks" regarding the lesson, in other wordss: what I think you should really know but there simply is not enough time to cover everything in person.
+
+  - **I expect you to go through this section as part of your self-study; you will be expected to know this material by the next lesson and without going through them the assignment might be a rather tricky affair.**
+
+## Exercises and consultations
+
+1.  Each lesson will include **additional exercises for you to do at home**. These will combine the material covered in the lesson with some extra tricky questions that may require you to do some searching and self-study. They are optional and solutions will be provided, but you are welcome to send me your answers for checking / feedback.
+
+2.  In the top menu of the course website, you will find a link to the **consultation booking page**. If you need to discuss anything, whether course content or help with R, you can either email me or book a time directly there. General R consultations are also available; if you know colleagues who might find them useful, feel free to share the link.
+
+3.  If there is sufficient interest and participation, we can arrange occasional online code-along sessions.
+
+## The R programming language
+
+An **open-source** programming language designed for statistical analysis and data visualisation.
+
+- currently one of the **standards for data analysis in the scientific community**
+
+- actively used, developed, and maintained by the **global community**
+
+  - running since 1993
+
+- a vast number of specialised extensions (packages)
+
+## R vs. RStudio
+
+::::: columns
+::: {.column width="50%"}
+R
+
+![](images/clipboard-3339902769.png)
+:::
+
+::: {.column width="50%"}
+RStudio
+
+![](images/clipboard-596025863.png)
+
+- IDE - integrated development environment
+
+- makes working with R easier
+:::
+:::::
+
+## RStudio
+
+![](images/clipboard-3135150688.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+**Script:** a place to write code
+
+**Console:** R itself; the place where calculations are performed and results or error messages are displayed
+
+**Terminal:** entering commands directly on the command line
+
+**Global Environment:** an overview of stored variables
+
+**History:** a history of executed code
+
+**Files:** files in the current directory that R can work with
+
+**Plots:** the place where plots are displayed
+
+**Packages:** extensions for R
+
+**Help:** documentation and help
+
+------------------------------------------------------------------------
+
+### How do I run code?
+
+- **Console**: press Enter
+
+- **Script**:
+
+  - one line: click in the line and then press Ctrl + Enter (Option + Enter on Mac)
+
+  - multiple lines: select all the lines you want to run with the mouse and then press Ctrl + Enter (Option + Enter on Mac)
+
+  - alternative: instead of Ctrl + Enter, you can run code in the script using the **`Run`** command
+
+    ![](images/clipboard-425036311.png)
+
+------------------------------------------------------------------------
+
+## Data types in R
+
+:::::: columns
+::: {.column width="33%"}
+### Numeric
+
+- integer
+
+  - 5, 0, 123
+
+- double
+
+  - 1.87, 0.3679
+
+  - Inf
+
+  - -Inf
+:::
+
+::: {.column width="33%"}
+### Character
+
+- "Hello world!"
+- "yellow#1"
+- "532"
+- 'kolo'
+:::
+
+::: {.column width="33%"}
+### Logical
+
+- also referred to as Boolean
+
+- `TRUE`
+
+- `FALSE`
+:::
+::::::
+
+------------------------------------------------------------------------
+
+### Other types you may encounter
+
+::::: columns
+::: {.column width="50%"}
+`NA`
+
+```{r}
+vektor <- 1:4
+vektor[5]
+```
+
+Complex
+
+```{r}
+as.complex(5.75 * sqrt(65))
+```
+:::
+
+::: {.column width="50%"}
+`NULL`
+
+```{r}
+radaCisel <- c(1, 2, NULL, 4)
+radaCisel
+```
+
+`NaN`
+
+```{r}
+0 / 0
+```
+:::
+:::::
+
+- Although we can perform arithmetic operations with a complex number, R does not treat it as a numeric value!
+
+- `NaN`, on the other hand, is treated as a numeric value
+
+## Storing variables
+
+R allows you to store information in variables.
+
+Instead of having to define the information again later, you can simply call the variable.
+
+A value is stored using the following syntax:
+
+**variableName \<- value**
+
+Variable names are never enclosed in quotation marks: they are not text, but the names of specific objects.
+
+```{r}
+sampleAmount <- 85554343
+patientsAmount <- 981100009
+
+sampleAmount + patientsAmount
+```
+
+::: callout-caution
+## If you do not see it in the global environment, it does not exist
+
+All the saved variables **can be found by name in the Global Environment tab**.
+
+You can also print out ther list using the `objects()` or `ls()` functions.
+
+![](images/clipboard-2478750768.png)
+:::
+
+------------------------------------------------------------------------
+
+### Invalid ways of naming variables
+
+- spaces between words
+
+  ``` r
+  five cars <- 5
+  ```
+
+- starting with a symbol
+
+  ``` r
+  <6>4cars <- 5
+  ```
+
+- starting with a digit
+
+  ``` r
+  5cars <- 5
+  ```
+
+  **Be careful with diacritical marks!**
+
+  ![](images/clipboard-902657775.png)
+
+------------------------------------------------------------------------
+
+**Can values be overwritten?**
+
+Yes. If you make a typing mistake or need to change a specific variable or part of it, you do not need to delete it; simply overwrite it.
+
+```{webr}
+wrongVariable <- "4"
+wrongVariable + 5
+```
+
+**What if I want to delete a value after all?**
+
+The `rm()` function allows you to delete stored variables from the global environment.
+
+- `rm()` - deletes EVERYTHING
+
+- `rm(variable_name)` - deletes a specific variable
+
+------------------------------------------------------------------------
+
+## Practice
+
+Store a number in variable x, text in y, and a Boolean value in z, then display them.
+
+```{webr}
+#| exercise: ex_1
+x
+y
+z
+
+x
+y; z #a semicolon separates commands
+```
+
+What will the following code return?
+
+```{webr}
+#| exercise: ex_2
+a <- "5"
+b <- 6
+a + b
+```
+
+What will the following code return?
+
+```{webr}
+#| exercise: ex_3
+text <- hi!
+text
+```
+
+## Operators
+
+### Mathematical operators
+
+\+ - addition and subtraction
+
+```{r}
+5 + 7
+8 - 2
+```
+
+**\*** multiplication
+
+```{r}
+10 * 7
+```
+
+**/** division
+
+```{r}
+10 / 5
+```
+
+**%%** modulo (remainder after division)
+
+```{r}
+10 %% 7
+10 %% 5
+```
+
+**%/%** whole number division
+
+```{r}
+10 %/% 7
+10 %/% 5
+```
+
+**\*\*** or **\^** exponentiation to the power of two
+
+```{r}
+5 ^ 2
+5 ** 2
+```
+
+**\<= \>=** less than / greater than or equal to
+
+```{r}
+8 >= 8
+5699 <= 3456
+```
+
+------------------------------------------------------------------------
+
+### Logical operators
+
+Logical operators can be used for selection (choose x OR y, x AND y) or to combine conditions; they can also return Boolean values.
+
+**&** AND, also, at the same time
+
+```{r}
+#check whether both expressions are true
+34 > 44 & 56 > 8
+34 < 44 & 56 > 8
+```
+
+**\|** OR
+
+```{r}
+#are the values in z less than 7 or greater than 25
+z <- c(13, 87, 2, 23)
+(z < 7) | (z > 25)
+```
+
+**%in%** is in, is contained in
+
+```{r}
+values <- c(12, 87, 55, 1098)
+55 %in% values
+345 %in% values
+```
+
+**==** is exactly equal to
+
+```{r}
+x <- 5
+x == 6
+x == 5
+```
+
+**!** NOT, negation
+
+```{r}
+!TRUE
+x <- 3
+!(x == 4)
+```
+
+::: callout-important
+## Operator precedence
+
+Just as multiplication takes precedence over addition, logical operators also have an order of precedence.
+
+**The ! operator always takes precedence over &, which in turn takes precedence over \|.**
+:::
+
+------------------------------------------------------------------------
+
+![](images/transform-logical.png){fig-align="center" width="1045"}
+
+## Practice
+
+What remainder do we get when a multiple of nine and ten is divided by four?
+
+```{webr}
+#| exercise: ex_1
+```
+
+What will the result of this calculation be?
+
+```{webr}
+#| exercise: ex_2
+6 ^ 2 - 3 * 5
+```
+
+Only children aged 15 and over may use the traffic park; younger children may enter only with parental permission. Can this child use the park?
+
+```{webr}
+#| exercise: ex_3
+age <- 13
+permission <- FALSE
+```
+
+Frank is 53 years old. He wants to buy a bus ticket that offers a discount to seniors aged 65 and over, and to children and students up to and including age 26.\
+Check whether Frank is eligible for this discount.
+
+```{webr-r}
+
+```
+
+------------------------------------------------------------------------
+
+## Independent exercise
+
+Grades are being finalised at the end of the semester. Only students whose current grade is better than 5 and who scored more than zero points on the final test will receive course credit. If they do not meet these conditions, they can still receive credit if they completed an additional term paper and scored at least 50 points on the written exam.\
+Julie currently has a grade of 5, and her written exam did not go well either: she scored only 17 points. However, she wrote an excellent term paper on cybersecurity in Vietnam.\
+Will Julie receive course credit?
+
+```{r}
+#| echo: false
+countdown::countdown(minutes = 10,
+                     seconds = 0,
+                     start_immediately = FALSE,
+                     warn_when = 120,
+                     top = "0")
+```
+
+------------------------------------------------------------------------
+
+### Solution
+
+Will Julie receive course credit?
+
+::: fragment
+To make them easier to work with, we will store the values in variables.
+
+```{r}
+grade <- 5
+points <- 17
+essay <- TRUE
+```
+:::
+
+::: fragment
+We create a calculation that finds out if those variables fullfill the se conditions. **Pay attention to how the task is worded!**
+
+```{r}
+grade < 5 & points != 0 | essay == TRUE & points >= 50
+```
+:::
+
+::: fragment
+Julie will not receive course credit.
+:::
+
+------------------------------------------------------------------------
+
+## Coding etiquette
+
+**R s case sensitive!**
+
+```{r}
+identical("data", "Data")
+```
+
+::::: columns
+::: {.column width="50%"}
+Use whichever style you like, but be consistent.
+
+Which style is easiest for you to use? With which one do you make the least amount of mistakes?
+
+What are the conventions in your field?
+:::
+
+::: {.column width="50%"}
+**Possible naming styles:**
+
+- camelCase
+
+- PascalCase
+
+- snake_case
+
+- kebab-dash
+
+- and others
+:::
+:::::
+
+------------------------------------------------------------------------
+
+![](images/clipboard-1044733788.png){fig-align="center"}
+
+------------------------------------------------------------------------
+
+### Comments
+
+\# the computer ignores everything after the hash symbol
+
+```{r}
+2 + 1 + 3
+2 + 1 # + 3
+```
+
+After selecting multiple lines of code, **Ctrl + Shift + C** turns them all into comments.
+
+Write comments, but **do not overdo it** - this is not a novel.
+
+```{r}
+#CALCULATE AVERAGE HEIGHT 
+#random sample of representatives from each class
+fourthGrade <- c(154, 155, 143, 156)
+sixthGrade <- c(171, 158, 162, 144)
+mean(c(fourthGrade, sixthGrade)) #average height of both classes in cm
+```
+
+------------------------------------------------------------------------
+
+We have a script that allows us to work with data and is documented well enough for us to send it to colleagues or understand it ourselves when we look at it later. **R scripts are saved as files with the .R extension.**
+
+But what if we want to load a specific dataset into R that is stored in a folder[^1]? When we open a script, R automatically opens and uses the computer’s default folder (on Windows, `Documents`).
+
+[^1]: preferably not in Downloads ;)
+
+![](images/clipboard-3376177032.png){fig-align="center"}
+
+## Working directory
+
+If you want to load datasets in a script and work with them, **you need to specify which folder R should load the datasets from - aka the directory in which R operates**.
+
+To find out which directory you are currently working in use the `getwd()` function.
+
+```{r}
+getwd() #example of an absolute path - remember this!
+```
+
+You can set up or change your working directory by using `Session > Set working directory` or the `setwd()` function.
+
+::: callout-caution
+When using the `setwd()` function, **you must specify the exact path on your computer (an absolute path)** so R knows how to access the folder!
+:::
+
+The working directory setting also affects other R functionality. For example, **when saving scripts, the working directory is automatically selected** as the default save location.
+
+------------------------------------------------------------------------
+
+#### Absolute vs. relative paths
+
+##### Absolute path:
+
+`"C:/Users/Jana/Desktop/research/M433/data/pribice.csv"`
+
+##### Relative path when the working directory is set to M433:
+
+`"./data/pribice.csv"`
+
+A relative path points to the **content inside a specific working directory**, rather than directly to a location on the computer as an absolute path does.
+
+I recommend using absolute paths only when setting `setwd()` for your personal analysis that you will not be sharing with anyone. Although you can technically load files and perform other actions within the working directory using absolute paths, **the absolute path will stop working if, for example, the folder you are working in is moved.**
+
+## R Projects
+
+What if we wanted all our scripts and their outputs to be automatically saved to and loaded directly from **one specific directory**, without having to set it every time we open RStudio - and which we could easily move or send to someone as a ZIP file?
+
+You can achieve this by creating an **R Project**.
+
+::: callout-note
+## How to create a project
+
+`File > New Project > either an existing directory or create a new one`
+:::
+
+An R Project creates an "isolated" environment in which all files inside the directory are linked together. If set up, **saved variables will automatically be reloaded** without having to rerun the code, and, most importantly, paths will always be **relative rather than absolute**. This means you can move the entire project between folders or computers without having to reset the working directory.
+
+::: callout-important
+## R Projects have implicitly set working directory
+
+By creating an R Project, you create a new folder or designate an existing one where all new scripts and RData files will be saved. **You no longer need to set the directory using `setwd()`!**
+:::
+
+## Loading saved variables
+
+R projects **allow you to save variables you have created and subsequently load them back into the global environment**. This means you do not need to rerun the entire script and reload everything each time you open the project in RStudio.
+
+You can also save selected variables manually.
+
+```{r}
+vehicleType <- "automobil"
+vehicleNumber <- 6
+modelName <- "škoda octavia"
+save(vehicleType, vehicleNumber, modelName, file = "vehicles.RData")
+```
+
+**An RData object contains information about individual variables.** They can be loaded into the global environment using the `load()` function.
+
+```{r}
+load("vehicles.RData")
+```
+
+For example, you can send your colleagues data that has already been cleaned and prepared, so they do not have to load the original table and perform all the checks themselves.
+
+## Homework
+
+1.  Create an R Project. Load the variables from `promenne.RData` into the global environment. Use them to find out how many employees can be paid from the budget for the specified number of months
+
+    plat = the monthly salary of one employee\
+    pocetMesicu = the number of months for which all employees need to be paid\
+    rozpocet = the financial budget available for the period of pocetMesicu months
+
+2.  Students can receive a scholarship in either of the following two situations: they have a grade average below 1.8 and have attended at least 80% of classes, or they have the required average and represent the university in competitions.\
+    Saša has a grade average of 1.7, has missed 3 out of 10 hours, and regularly wins the Biology Olympiad.\
+    Find out whether Saša is eligible for the scholarship.
+
+3.  Please send the zipped R Project folder containing the script and RData file by Friday before the next lesson to [lucie.hoskova\@ruk.cuni.cz](mailto:lucie.hoskova@ruk.cuni.cz)

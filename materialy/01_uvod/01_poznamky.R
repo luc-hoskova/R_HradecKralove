@@ -19,20 +19,21 @@ w <- 7; w
 (6 ^ 2) - (3 * 5)
 
 #3
-vek <- 13
-povoleni <- FALSE
-vek >= 15 | povoleni == TRUE
+age <- 13
+permission <- FALSE
+age >= 15 | permission == TRUE
 
 #4
-franta <- 53
-studenti <- 26
-seniori <- 65
+frank <- 53
+students <- 26
+seniors <- 65
 
-franta <= studenti | franta >= seniori
+frank <= students | franta >= seniors
 
 53 <= 26 | 53 >= 65
+
 #SAMOSTATNE CVICENI OPERATORY
-znamka <- 5
-pocetBodu <- 17
-semestralka <- TRUE
-znamka < 5 & pocetBodu != 0 | semestralka == TRUE & pocetBodu >= 50
+grade <- 5
+points <- 17
+essay <- TRUE
+grade < 5 & points != 0 | essay == TRUE & points >= 50
