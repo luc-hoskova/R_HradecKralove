@@ -7,9 +7,10 @@ editor:
     wrap: 72
 ---
 
-In this section, participants will find teaching and supplementary materials
-for each lesson - both files needed for working during the class and lesson
-summaries, along with any recommendations for independent study.
+In this section, participants will find teaching and supplementary
+materials for each lesson - both files needed for working during the
+class and lesson summaries, along with any recommendations for
+independent study.
 
 Materials will be published before each class.
 
@@ -18,5 +19,12 @@ Materials will be published before each class.
 - where to [download R](https://cloud.r-project.org/)
 - where to [download RStudio
   (Desktop)](https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads)
-- [cheat sheet](https://luc-hoskova.github.io/introR_CUNI/materialy/tahak_klavesy.pdf)
+- [cheat
+  sheet](https://luc-hoskova.github.io/introR_CUNI/materialy/tahak_klavesy.pdf)
   of keyboard shortcuts for symbols needed when working with R
+
+## Introductionary session
+
+- [Presentation](https://luc-hoskova.github.io/R_HradecKralove/materialy/01_uvod/01_prezentace/01_prezentace.html)
+- Homework material:
+  - [variables.RData](https://luc-hoskova.github.io/R_HradecKralove/materialy/01_uvod/promenne.RData)

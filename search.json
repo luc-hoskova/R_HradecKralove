@@ -817,5 +817,12 @@
     "title": "Syllabus",
     "section": "9. Data types and descriptive statistics",
     "text": "9. Data types and descriptive statistics\n\nqualitative vs. quantitative data and the statistics they require\nbasics of descriptive statistics\nfrequency and pivot tables\nmeasures of variability"
+  },
+  {
+    "objectID": "teachingMaterials.html#introductionary-session",
+    "href": "teachingMaterials.html#introductionary-session",
+    "title": "Course Materials",
+    "section": "Introductionary session",
+    "text": "Introductionary session\n\nPresentation\nHomework material:\n\nvariables.RData"
   }
 ]
