@@ -19,9 +19,14 @@ Materials will be published before each class.
 - where to [download R](https://cloud.r-project.org/)
 - where to [download RStudio
   (Desktop)](https://docs.posit.co/ide/user/#rstudio-ide-oss-downloads)
-- [cheat
-  sheet](https://luc-hoskova.github.io/introR_CUNI/materialy/tahak_klavesy.pdf)
-  of keyboard shortcuts for symbols needed when working with R
+- cheat sheet of keyboard shortcuts for symbols needed when working with
+  R
+  - [USA
+    QWERTY](https://luc-hoskova.github.io/R_HradecKralove/materialy/r_shortcuts.pdf)
+    keyboard (in english)
+  - [CZ
+    QWERTZ](https://luc-hoskova.github.io/R_HradecKralove/materialy/r_tahak.pdf)
+    keyboard (in czech)
 
 ## Introductionary session
 

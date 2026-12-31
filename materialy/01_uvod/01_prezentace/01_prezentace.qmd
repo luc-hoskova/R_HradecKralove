@@ -278,7 +278,6 @@ A value is stored using the following syntax:
 
 **`variableName <- value`**
 
-
 Variable names are never enclosed in quotation marks: they are not text, but the names of specific objects.
 
 ```{r}
@@ -706,7 +705,7 @@ For example, you can send your colleagues data that has already been cleaned and
 
 ## Homework
 
-1.  Create an R Project. Load the variables from `variables.RData` into the global environment. Use them to find out how many employees can be paid from the budget for the specified number of months
+1.  Create an R Project. Load the variables from [`variables.RData`](https://luc-hoskova.github.io/R_HradecKralove/materialy/01_uvod/promenne.RData) into the global environment. Use them to find out how many employees can be paid from the budget for the specified number of months
 
     `wage` = the monthly salary of one employee in CZK\
     `months` = the number of months for which all employees need to be paid\
